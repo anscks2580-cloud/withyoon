@@ -109,7 +109,6 @@ section.blk{padding-top:clamp(88px,11vw,168px);padding-bottom:clamp(88px,11vw,16
 .portfolio .top p{margin:0;font-size:16px;color:#e6e9e3}
 .venues{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(20px,2.4vw,32px)}
 .venue{display:flex;flex-direction:column;gap:20px;text-align:left;color:inherit;cursor:pointer}
-.editing .venue{cursor:default}
 .venue .img{width:100%;aspect-ratio:3/4;background:var(--green2);border:1px solid var(--line);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding:32px}
 .venue .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
 .venue:hover .img img{transform:scale(1.03)}
@@ -123,7 +122,7 @@ section.blk{padding-top:clamp(88px,11vw,168px);padding-bottom:clamp(88px,11vw,16
 .links{display:flex;flex-wrap:wrap;gap:16px}
 
 /* 베뉴 상세 */
-.gal{position:fixed;inset:0;z-index:50;background:var(--green);overflow-y:auto;display:none}
+.gal{position:fixed;inset:0;z-index:65;background:var(--green);overflow-y:auto;display:none}
 .gal.open{display:block}
 .gal .bar{position:sticky;top:0;z-index:2;background:var(--green);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:18px;padding-bottom:18px}
 .gal .bar .en{font-size:clamp(20px,2.2vw,28px);font-style:italic}
@@ -138,8 +137,27 @@ section.blk{padding-top:clamp(88px,11vw,168px);padding-bottom:clamp(88px,11vw,16
 .gal .grid div{aspect-ratio:4/5;background:var(--green2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}
 .gal .grid div.wide{grid-column:span 2;aspect-ratio:auto}
 @media (max-width:620px){.gal .grid div.wide{grid-column:auto;aspect-ratio:4/5}}
-.gal .mas{columns:3 280px;column-gap:16px}
-.gal .mas img{width:100%;height:auto;margin:0 0 16px;break-inside:avoid;border:1px solid var(--line);cursor:zoom-in}
+.gg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;align-items:start;grid-auto-flow:row dense}
+.gi{margin:0;display:flex;flex-direction:column;gap:8px;grid-column:span 2}
+.gi.s-m{grid-column:span 3}.gi.s-l{grid-column:span 4}.gi.s-f{grid-column:span 6}
+.gi img{width:100%;display:block;border:1px solid var(--line);object-fit:cover;cursor:zoom-in;background:var(--green2)}
+.gi.r-portrait img{aspect-ratio:4/5}.gi.r-landscape img{aspect-ratio:3/2}.gi.r-square img{aspect-ratio:1}.gi.r-auto img{height:auto}
+@media (max-width:620px){.gg{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gi,.gi.s-m{grid-column:span 1}.gi.s-l,.gi.s-f{grid-column:span 2}}
+.gc{display:flex;flex-wrap:wrap;gap:5px;align-items:center;padding:8px;background:rgba(0,0,0,.22);border-radius:8px}
+.gc select{min-height:32px;border:1px solid rgba(0,0,0,.18);border-radius:999px;padding:0 8px;font-family:inherit;font-size:12.5px;background:#fff;color:#2c3a33}
+.gc .ed-btn{min-height:32px;padding:0 10px}
+.gc .no{font-size:12px;color:var(--mute);margin-right:2px}
+.ge-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:24px;padding:14px 16px;border:1px dashed rgba(201,178,124,.7);border-radius:10px;font-size:13.5px}
+.ge-top .sp{flex:1}
+.usage{display:flex;flex-direction:column;gap:8px}
+.usage .track{height:12px;border-radius:999px;background:#e2ddcf;overflow:hidden}
+.usage .fill{height:100%;background:#3c4d45;border-radius:999px}
+.usage .fill.warn{background:#c9892c}.usage .fill.full{background:#a33b2c}
+.editing .venue .img::before{content:'눌러서 사진 넣기 · 배치';position:absolute;top:22px;left:50%;transform:translateX(-50%);z-index:5;background:rgba(31,42,37,.85);color:#fff;font-family:'Poppins','Malgun Gothic',sans-serif;font-size:12px;letter-spacing:0;padding:6px 14px;border-radius:999px;white-space:nowrap;pointer-events:none}
+.editing .venue{cursor:pointer}
+.editing .venue .img:hover{outline:2px solid var(--gold);outline-offset:-2px}
+.pic-wrap{flex:1 1 300px;min-width:0;max-width:440px;display:flex;flex-direction:column;gap:10px}
+.pic-wrap .pic{max-width:none;width:100%}
 
 /* 사진 크게 보기 */
 .lb{position:fixed;inset:0;z-index:70;background:rgba(22,30,26,.96);display:none;align-items:center;justify-content:center}
@@ -241,6 +259,7 @@ body.editing{padding-top:60px}
 <span class="tag">편집 모드</span>
 <span class="msg">글자는 바로 눌러서 고치고, 사진은 눌러서 바꾸세요. 고친 내용은 자동 저장됩니다.</span>
 <span class="sp"></span>
+<button type="button" class="ed-btn" id="edUsage">사진 용량</button>
 <button type="button" class="ed-btn" id="edSettings">링크·연락처 설정</button>
 <button type="button" class="ed-btn" id="edBackup">백업 내려받기</button>
 <button type="button" class="ed-btn gold" id="edDone">편집 종료</button>
@@ -299,6 +318,11 @@ try{
 }catch(e){ console.error('Firebase 초기화 실패', e); }
 
 var LS_KEY="withyun_content_v1", SS_AUTH="withyun_admin_ok", DEFAULT_PW="admin1234";
+/* 이 사이트가 쓸 수 있는 사진 용량 (공용 프로젝트 무료 5GB 중 위드윤 몫) */
+var LIMIT_BYTES = 1024*1024*1024;
+var MAX_EDGE = 2000, JPG_Q = 0.82;
+var SIZES = [['s','한 줄에 3장'],['m','한 줄에 2장'],['l','크게'],['f','가로 꽉 차게']];
+var RATIOS = [['portrait','세로 4:5'],['landscape','가로 3:2'],['square','정사각'],['auto','원본 비율']];
 
 /* ---------------- 기본 내용 ---------------- */
 var DEFAULT = {
@@ -325,6 +349,7 @@ var DEFAULT = {
   contact:{title:"Tell us your story.",text:"두 사람의 이야기를 들려주세요.\n예식 일정과 장소, 원하시는 분위기를 알려주시면 상담을 도와드립니다.",
     kakao:"",kakaoTitle:"카카오톡 채널 상담",kakaoSub:"카카오톡채널 · 위드윤웨딩",emailTitle:"공식 이메일",email:"withyunwedding.team@gmail.com"},
   footer:{left:"위드윤웨딩 · 대표 윤영주 · [사업자등록번호]",right:"© 2026 WITH YUN WEDDING. All rights reserved."},
+  files:[],
   pwHash:""
 };
 var ADD = {
@@ -336,6 +361,7 @@ var ADD = {
 };
 
 function clone(o){ return JSON.parse(JSON.stringify(o)); }
+function normImg(x){ if(typeof x==='string') x={src:x}; return {src:x.src||'',size:x.size||'s',ratio:x.ratio||'portrait'}; }
 function merge(data){
   var c=clone(DEFAULT); if(!data) return c;
   Object.keys(data).forEach(function(k){
@@ -343,6 +369,8 @@ function merge(data){
     if(d && typeof d==='object' && !Array.isArray(d) && data[k] && typeof data[k]==='object') c[k]=Object.assign({},d,data[k]);
     else c[k]=data[k];
   });
+  (c.portfolio.venues||[]).forEach(function(v){ v.imgs=(v.imgs||[]).map(normImg).filter(function(x){return x.src;}); if(v.cover==null) v.cover=''; });
+  if(!Array.isArray(c.files)) c.files=[];
   return c;
 }
 var cached=null; try{ cached=JSON.parse(localStorage.getItem(LS_KEY)||'null'); }catch(e){}
@@ -369,6 +397,33 @@ function sha(s){
   }
   var h=0; s='withyun:'+s; for(var i=0;i<s.length;i++){ h=(h*31+s.charCodeAt(i))|0; } return Promise.resolve('x'+h);
 }
+function mb(b){ return b>=1024*1024*1024 ? (b/1024/1024/1024).toFixed(2)+'GB' : (b/1024/1024).toFixed(1)+'MB'; }
+
+/* ---------------- 사진 파일 관리 (용량·삭제) ---------------- */
+function usedBytes(){ return (C.files||[]).reduce(function(a,f){ return a+(+f.s||0); },0); }
+function isOurs(url){ return typeof url==='string' && url.indexOf('dealer-site-platform')>=0 && url.indexOf('sites%2F'+SITE_ID+'%2F')>=0; }
+function allRefs(){
+  var r=[]; (C.hero.slides||[]).forEach(function(u){ r.push(u); });
+  if(C.story.img) r.push(C.story.img);
+  (C.portfolio.venues||[]).forEach(function(v){ if(v.cover) r.push(v.cover); (v.imgs||[]).forEach(function(x){ r.push(x.src); }); });
+  return r;
+}
+function collectUrls(o,out){
+  out=out||[];
+  if(typeof o==='string'){ if(/^https?:\/\//.test(o)) out.push(o); }
+  else if(o&&typeof o==='object') Object.keys(o).forEach(function(k){ collectUrls(o[k],out); });
+  return out;
+}
+function dropFileEntry(url){ C.files=(C.files||[]).filter(function(f){ return f.u!==url; }); }
+/* 화면 어디에도 안 쓰이는 사진이면 서버(파이어베이스)에서도 지움 */
+function removeFile(url){
+  if(!url||!isOurs(url)) return Promise.resolve();
+  if(allRefs().indexOf(url)>=0) return Promise.resolve();
+  if(!fbStorage||!ONLINE){ return Promise.resolve(); }
+  return fbStorage.refFromURL(url).delete().then(function(){ dropFileEntry(url); save(); renderUsage(); })
+    .catch(function(err){ if(err&&err.code==='storage/object-not-found'){ dropFileEntry(url); save(); renderUsage(); } else console.error('서버 사진 삭제 실패',err); });
+}
+function removeFiles(urls){ return urls.reduce(function(p,u){ return p.then(function(){ return removeFile(u); }); },Promise.resolve()); }
 
 /* 편집 가능한 글자 */
 function T(path,tag,cls,multi){
@@ -389,13 +444,13 @@ function paras(arr){
   return h+addBtn(arr,'문단 추가');
 }
 function pad2(n){ return n<10?'0'+n:''+n; }
-function coverOf(v){ return v.cover || (v.imgs&&v.imgs[0]) || ''; }
+function coverOf(v){ return v.cover || (v.imgs&&v.imgs[0]&&v.imgs[0].src) || ''; }
 
 /* ---------------- 화면 그리기 ---------------- */
 var timer, cur=0, io;
 function render(){
   clearInterval(timer);
-  var h='', i;
+  var h='';
   var slides=C.hero.slides||[];
   var venues=C.portfolio.venues||[];
   var svcs=C.service.items||[];
@@ -422,8 +477,9 @@ function render(){
      '<div class="body rv">'+T('about.title','h2','',1)+paras('about.paras')+'</div></div></section>';
 
   /* STORY */
-  h+='<section id="story" class="blk story pad"><div class="wrap">'+
-     '<div class="pic rv"'+(EDIT?' data-img="story.img"':'')+'>'+(C.story.img?'<img src="'+esc(C.story.img)+'" alt="'+esc(C.story.name)+' 대표" loading="lazy">':'<span class="ph">대표 사진 또는 작업 모습<br>직사각형 · 세로형</span>')+'</div>'+
+  var pic='<div class="pic rv"'+(EDIT?' data-img="story.img"':'')+'>'+(C.story.img?'<img src="'+esc(C.story.img)+'" alt="'+esc(C.story.name)+' 대표" loading="lazy">':'<span class="ph">대표 사진 또는 작업 모습<br>직사각형 · 세로형</span>')+'</div>';
+  if(EDIT) pic='<div class="pic-wrap">'+pic+(C.story.img?'<span class="ed-ctl ui"><button type="button" class="ed-btn red" data-clear="story.img">이 사진 빼기</button></span>':'')+'</div>';
+  h+='<section id="story" class="blk story pad"><div class="wrap">'+pic+
      '<div class="body rv"><div class="head"><span class="num">02</span><span class="eyebrow">OUR STORY</span></div>'+
      T('story.title','h2','',1)+paras('story.paras1')+T('story.quote','blockquote','',1)+paras('story.paras2')+
      '<div class="sign"><b>'+T('story.name','span','nm')+T('story.nameEn','span','')+'</b>'+T('story.role','small','')+'</div></div></div></section>';
@@ -442,14 +498,9 @@ function render(){
   venues.forEach(function(v,k){
     var cv=coverOf(v), base='portfolio.venues.'+k;
     h+='<div class="venue rv" data-v="'+k+'"'+(EDIT?'':' role="button" tabindex="0" aria-label="'+esc(v.ko)+' 사진 보기"')+'>'+
-       '<span class="img"'+(EDIT?' data-img="'+base+'.cover"':'')+'>'+(cv?'<img src="'+esc(cv)+'" alt="'+esc(v.ko)+'" loading="lazy">':'<span class="ph">'+esc(v.ko)+' 대표 이미지</span>')+'</span>'+
+       '<span class="img">'+(cv?'<img src="'+esc(cv)+'" alt="'+esc(v.ko)+'" loading="lazy">':'<span class="ph">'+esc(v.ko)+' 대표 이미지</span>')+'</span>'+
        '<span class="cap"><span class="n">No. '+pad2(k+1)+'</span>'+T(base+'.en','span','en')+'<span class="ko">'+T(base+'.ko','span','')+'<i>VIEW →</i></span></span>';
-    if(EDIT){
-      h+='<span class="ed-tools ui"><button type="button" class="ed-btn dark" data-photos="'+base+'.imgs" data-title="'+esc(v.ko)+' 사진">사진 관리 · '+(v.imgs||[]).length+'장</button>'+
-         '<button type="button" class="ed-btn" data-open="'+k+'">미리보기</button></span>'+
-         ctl('portfolio.venues',k,venues.length,'공간 삭제')+
-         '<span class="ed-note">대표 사진을 따로 안 넣으면 사진 관리의 첫 번째 사진이 대표로 보입니다.</span>';
-    }
+    if(EDIT) h+='<span class="ed-note">사진 '+(v.imgs||[]).length+'장 · 사진을 누르면 들어가서 사진을 넣고 배치합니다.</span>'+ctl('portfolio.venues',k,venues.length,'공간 삭제');
     h+='</div>';
   });
   h+='</div>'+addBtn('portfolio.venues','공간(포트폴리오) 추가')+
@@ -471,7 +522,11 @@ function render(){
 
   document.getElementById('app').innerHTML=h;
   document.body.classList.toggle('editing',EDIT);
-  initSlider(); initReveal();
+  initSlider(); initReveal(); renderUsage();
+}
+function renderUsage(){
+  var b=document.getElementById('edUsage'); if(!b) return;
+  b.textContent='사진 용량 '+mb(usedBytes())+' / '+mb(LIMIT_BYTES);
 }
 
 /* 메인 사진 페이드 전환 */
@@ -493,33 +548,86 @@ function initReveal(){
   [].forEach.call(els,function(el){ io.observe(el); });
 }
 
-/* ---------------- 베뉴 갤러리 ---------------- */
+/* ---------------- 공간별 상세 (사진 넣기·배치) ---------------- */
 var gal=document.getElementById('gal'), galGrid=document.getElementById('galGrid'), galIdx=-1, lastFocus;
+function opts(list,val){ return list.map(function(o){ return '<option value="'+o[0]+'"'+(o[0]===val?' selected':'')+'>'+o[1]+'</option>'; }).join(''); }
 function fillGal(){
   var v=C.portfolio.venues[galIdx]; if(!v){ closeGal(); return; }
   document.getElementById('galTitle').textContent=v.en;
   document.getElementById('galNo').textContent='No. '+pad2(galIdx+1);
   document.getElementById('galKo').textContent=v.ko;
-  document.getElementById('galEdit').innerHTML=EDIT?'<button type="button" class="ed-btn gold ui" data-photos="portfolio.venues.'+galIdx+'.imgs" data-title="'+esc(v.ko)+' 사진">사진 관리 · '+(v.imgs||[]).length+'장</button>':'';
+  document.getElementById('galEdit').innerHTML='';
   var imgs=v.imgs||[], h='';
-  if(imgs.length){ h='<div class="mas">'; imgs.forEach(function(s,k){ h+='<img src="'+esc(s)+'" alt="'+esc(v.ko)+' '+(k+1)+'" loading="lazy" data-lb="'+k+'">'; }); h+='</div>'; }
-  else { h='<div class="grid">'; for(var k=1;k<=8;k++) h+='<div'+(k===3||k===8?' class="wide"':'')+'><span class="ph">'+esc(v.ko)+'<br>사진 준비 중</span></div>'; h+='</div>'; }
+  if(EDIT){
+    h+='<div class="ge-top ui"><span>사진 <b>'+imgs.length+'장</b> · 크기·비율을 고르면 바로 저장됩니다. 「대표로」를 누른 사진이 첫 화면 카드에 나옵니다.</span><span class="sp"></span>'+
+       '<span class="ed-note">'+mb(usedBytes())+' / '+mb(LIMIT_BYTES)+' 사용 중</span>'+
+       '<button type="button" class="ed-btn gold" id="gAdd">＋ 사진 추가 (여러 장 한 번에)</button></div>';
+    if(v.cover && !imgs.some(function(x){return x.src===v.cover;})){
+      h+='<div class="ge-top ui"><span>따로 올린 대표 사진이 있습니다.</span><img src="'+esc(v.cover)+'" alt="" style="width:56px;height:70px;object-fit:cover;border-radius:4px"><span class="sp"></span><button type="button" class="ed-btn red" data-g="clearcover">대표 사진 빼기</button></div>';
+    }
+  }
+  if(imgs.length){
+    h+='<div class="gg">';
+    imgs.forEach(function(x,k){
+      h+='<figure class="gi s-'+x.size+' r-'+x.ratio+'"><img src="'+esc(x.src)+'" alt="'+esc(v.ko)+' '+(k+1)+'" loading="lazy" data-lb="'+k+'">';
+      if(EDIT){
+        var isCv=v.cover===x.src;
+        h+='<div class="gc ui"><span class="no">'+(k+1)+'</span>'+
+           '<select data-gs="size" data-i="'+k+'" aria-label="크기">'+opts(SIZES,x.size)+'</select>'+
+           '<select data-gs="ratio" data-i="'+k+'" aria-label="비율">'+opts(RATIOS,x.ratio)+'</select>'+
+           '<button type="button" class="ed-btn" data-g="left" data-i="'+k+'"'+(k===0?' disabled':'')+' aria-label="앞으로">←</button>'+
+           '<button type="button" class="ed-btn" data-g="right" data-i="'+k+'"'+(k===imgs.length-1?' disabled':'')+' aria-label="뒤로">→</button>'+
+           '<button type="button" class="ed-btn'+(isCv?' gold':'')+'" data-g="cover" data-i="'+k+'"'+(isCv?' disabled':'')+'>'+(isCv?'대표 ✓':'대표로')+'</button>'+
+           '<button type="button" class="ed-btn" data-g="replace" data-i="'+k+'">바꾸기</button>'+
+           '<button type="button" class="ed-btn red" data-g="del" data-i="'+k+'">삭제</button></div>';
+      }
+      h+='</figure>';
+    });
+    h+='</div>';
+  } else {
+    h+='<div class="grid">'; for(var k=1;k<=8;k++) h+='<div'+(k===3||k===8?' class="wide"':'')+'><span class="ph">'+esc(v.ko)+'<br>사진 준비 중</span></div>'; h+='</div>';
+  }
   galGrid.innerHTML=h;
+  var add=document.getElementById('gAdd');
+  if(add) add.onclick=function(){ manyTarget={kind:'venue',i:galIdx}; document.getElementById('fileMany').click(); };
 }
 function openGal(i){ lastFocus=document.activeElement; galIdx=i; fillGal(); gal.classList.add('open'); gal.scrollTop=0; document.body.style.overflow='hidden'; document.getElementById('galClose').focus(); }
-function closeGal(){ gal.classList.remove('open'); galIdx=-1; document.body.style.overflow=''; if(lastFocus&&document.body.contains(lastFocus)) lastFocus.focus(); }
+function closeGal(){ gal.classList.remove('open'); galIdx=-1; document.body.style.overflow=''; if(EDIT) render(); if(lastFocus&&document.body.contains(lastFocus)) lastFocus.focus(); }
 document.getElementById('galClose').onclick=closeGal;
+
+galGrid.addEventListener('change',function(e){
+  var s=e.target.closest('[data-gs]'); if(!s||!EDIT) return;
+  var v=C.portfolio.venues[galIdx]; v.imgs[+s.getAttribute('data-i')][s.getAttribute('data-gs')]=s.value;
+  save(); fillGal();
+});
+galGrid.addEventListener('click',function(e){
+  var b=e.target.closest('[data-g]');
+  if(b&&EDIT){
+    var v=C.portfolio.venues[galIdx], i=+b.getAttribute('data-i'), a=b.getAttribute('data-g'), t;
+    if(a==='left'&&i>0){ t=v.imgs[i-1]; v.imgs[i-1]=v.imgs[i]; v.imgs[i]=t; }
+    else if(a==='right'&&i<v.imgs.length-1){ t=v.imgs[i+1]; v.imgs[i+1]=v.imgs[i]; v.imgs[i]=t; }
+    else if(a==='cover'){ var old=v.cover; v.cover=v.imgs[i].src; save(); fillGal(); removeFile(old); return; }
+    else if(a==='clearcover'){ var oc=v.cover; v.cover=''; save(); fillGal(); removeFile(oc); toast("대표 사진을 뺐습니다."); return; }
+    else if(a==='replace'){ onePath='portfolio.venues.'+galIdx+'.imgs.'+i+'.src'; document.getElementById('fileOne').click(); return; }
+    else if(a==='del'){
+      if(!confirm((i+1)+'번째 사진을 지울까요?\n홈페이지와 서버에서 모두 지워집니다.')) return;
+      var gone=v.imgs.splice(i,1)[0].src; if(v.cover===gone) v.cover='';
+      save(); fillGal(); removeFile(gone).then(function(){ toast("사진을 지웠습니다."); }); return;
+    }
+    save(); fillGal(); return;
+  }
+  var im=e.target.closest('[data-lb]'); if(im) lbOpen(+im.getAttribute('data-lb'));
+});
 
 /* 사진 크게 보기 */
 var lb=document.getElementById('lb'), lbI=0;
-function lbShow(){ var imgs=C.portfolio.venues[galIdx].imgs; lbI=(lbI+imgs.length)%imgs.length; var im=document.getElementById('lbImg'); im.src=imgs[lbI]; im.alt=C.portfolio.venues[galIdx].ko+' '+(lbI+1); document.getElementById('lbCnt').textContent=(lbI+1)+' / '+imgs.length; }
+function lbShow(){ var imgs=C.portfolio.venues[galIdx].imgs; lbI=(lbI+imgs.length)%imgs.length; var im=document.getElementById('lbImg'); im.src=imgs[lbI].src; im.alt=C.portfolio.venues[galIdx].ko+' '+(lbI+1); document.getElementById('lbCnt').textContent=(lbI+1)+' / '+imgs.length; }
 function lbOpen(i){ lbI=i; lbShow(); lb.classList.add('open'); document.getElementById('lbX').focus(); }
 function lbClose(){ lb.classList.remove('open'); }
 document.getElementById('lbX').onclick=lbClose;
 document.getElementById('lbPv').onclick=function(){ lbI--; lbShow(); };
 document.getElementById('lbNx').onclick=function(){ lbI++; lbShow(); };
 lb.addEventListener('click',function(e){ if(e.target===lb) lbClose(); });
-galGrid.addEventListener('click',function(e){ var im=e.target.closest('[data-lb]'); if(im) lbOpen(+im.getAttribute('data-lb')); });
 
 /* ---------------- 모달 ---------------- */
 var mo=document.getElementById('mo'), moBox=document.getElementById('moBox'), moOnClose=null;
@@ -534,11 +642,11 @@ function compress(file){
     if(!/^image\//.test(file.type)||/gif|svg/.test(file.type)){ res(file); return; }
     var url=URL.createObjectURL(file), im=new Image();
     im.onload=function(){
-      var w=im.naturalWidth, hh=im.naturalHeight, s=Math.min(1,2400/Math.max(w,hh));
-      if(s===1&&file.size<1500000&&file.type==='image/jpeg'){ URL.revokeObjectURL(url); res(file); return; }
+      var w=im.naturalWidth, hh=im.naturalHeight, s=Math.min(1,MAX_EDGE/Math.max(w,hh));
+      if(s===1&&file.size<700000&&file.type==='image/jpeg'){ URL.revokeObjectURL(url); res(file); return; }
       var c=document.createElement('canvas'); c.width=Math.round(w*s); c.height=Math.round(hh*s);
       c.getContext('2d').drawImage(im,0,0,c.width,c.height); URL.revokeObjectURL(url);
-      c.toBlob(function(b){ res(b||file); },'image/jpeg',0.86);
+      c.toBlob(function(b){ res(b&&b.size<file.size?b:file); },'image/jpeg',JPG_Q);
     };
     im.onerror=function(){ URL.revokeObjectURL(url); res(file); };
     im.src=url;
@@ -546,22 +654,60 @@ function compress(file){
 }
 function upload(file){
   if(!fbStorage||!ONLINE) return Promise.reject(new Error('offline'));
+  var blob;
   return compress(file).then(function(b){
+    blob=b;
+    if(usedBytes()+b.size>LIMIT_BYTES){ var e=new Error('full'); e.full=true; throw e; }
     var ref=fbStorage.ref('sites/'+SITE_ID+'/images/'+Date.now()+'_'+Math.random().toString(36).slice(2,8)+'.jpg');
     return ref.put(b,{contentType:b.type||'image/jpeg',cacheControl:'public,max-age=31536000'});
-  }).then(function(snap){ return snap.ref.getDownloadURL(); });
+  }).then(function(snap){ return snap.ref.getDownloadURL(); }).then(function(url){
+    C.files.push({u:url,s:blob.size}); renderUsage(); return url;
+  });
 }
-function upFail(err){ console.error('사진 업로드 실패',err); toast(ONLINE?"사진 업로드에 실패했습니다. 다시 로그인해서 시도해 주세요.":"서버에 연결되지 않아 사진을 올릴 수 없습니다.",4000); }
+function upFail(err){
+  console.error('사진 업로드 실패',err);
+  if(err&&err.full){ toast("사진 공간("+mb(LIMIT_BYTES)+")이 가득 찼습니다. 안 쓰는 사진을 지운 뒤 올려주세요.",5000); return; }
+  toast(ONLINE?"사진 업로드에 실패했습니다. 다시 로그인해서 시도해 주세요.":"서버에 연결되지 않아 사진을 올릴 수 없습니다.",4000);
+}
 
 var onePath=null;
 document.getElementById('fileOne').addEventListener('change',function(e){
   var f=e.target.files[0], p=onePath; e.target.value=''; onePath=null;
   if(!f||!p) return;
   toast("사진 올리는 중…",60000);
-  upload(f).then(function(url){ setDeep(C,p,url); save(); render(); toast("사진이 바뀌었습니다."); }).catch(upFail);
+  upload(f).then(function(url){
+    var old=getDeep(C,p); setDeep(C,p,url);
+    var vm=p.match(/^portfolio\.venues\.(\d+)\.imgs\.\d+\.src$/);
+    if(vm){ var v=C.portfolio.venues[+vm[1]]; if(v.cover===old) v.cover=url; }
+    save(); render(); if(galIdx>=0) fillGal();
+    removeFile(old); toast("사진이 바뀌었습니다.");
+  }).catch(upFail);
 });
 
-/* 사진 관리 창 (메인 슬라이드 · 공간별 사진) */
+/* 여러 장 올리기 — 메인 슬라이드 또는 공간별 사진 */
+var manyTarget=null;
+document.getElementById('fileMany').addEventListener('change',function(e){
+  var files=[].slice.call(e.target.files); e.target.value='';
+  var tg=manyTarget; if(!files.length||!tg) return;
+  var done=0, fail=0, total=files.length;
+  function refresh(){
+    if(tg.kind==='hero'){ if(mo.classList.contains('open')&&pmPath==='hero.slides'){ moOnClose=null; drawPhotos(); } }
+    else if(galIdx===tg.i) fillGal();
+  }
+  function next(){
+    if(!files.length){ toast(done+'장 올렸습니다.'+(fail?' ('+fail+'장 실패)':''),3500); if(!mo.classList.contains('open')) render(); if(galIdx>=0) fillGal(); return; }
+    var f=files.shift();
+    toast('사진 올리는 중… '+(done+fail+1)+' / '+total,60000);
+    upload(f).then(function(url){
+      if(tg.kind==='hero') C.hero.slides.push(url);
+      else C.portfolio.venues[tg.i].imgs.push(normImg(url));
+      done++; save(); refresh(); next();
+    }).catch(function(err){ fail++; if(!ONLINE||(err&&err.full)){ upFail(err); if(galIdx>=0) fillGal(); return; } console.error(err); next(); });
+  }
+  next();
+});
+
+/* 메인 슬라이드 사진 관리 창 */
 var pmPath=null, pmTitle='';
 function openPhotos(path,title){ pmPath=path; pmTitle=title; drawPhotos(); }
 function drawPhotos(){
@@ -581,33 +727,72 @@ function drawPhotos(){
   } else h+='<div class="pm-empty">아직 사진이 없습니다. 「사진 추가」를 눌러 올려주세요.<br>큰 사진은 올릴 때 자동으로 알맞은 크기로 줄여집니다.</div>';
   h+='</div><div class="mo-foot"><button type="button" class="ed-btn gold" id="pmDone">완료</button></div>';
   var keepScroll=moBox.scrollTop;
-  openMo(h,function(){ render(); if(galIdx>=0) fillGal(); });
+  openMo(h,function(){ render(); });
   moBox.scrollTop=keepScroll;
   document.getElementById('pmDone').onclick=closeMo;
-  document.getElementById('pmAdd').onclick=function(){ document.getElementById('fileMany').click(); };
+  document.getElementById('pmAdd').onclick=function(){ manyTarget={kind:'hero'}; document.getElementById('fileMany').click(); };
 }
 moBox.addEventListener('click',function(e){
   var b=e.target.closest('[data-pm]'); if(!b||!pmPath) return;
   var arr=getDeep(C,pmPath), i=+b.getAttribute('data-i'), a=b.getAttribute('data-pm'), t;
-  if(a==='del'){ if(!confirm((i+1)+'번째 사진을 지울까요?')) return; arr.splice(i,1); }
+  if(a==='del'){ if(!confirm((i+1)+'번째 사진을 지울까요?\n홈페이지와 서버에서 모두 지워집니다.')) return; var gone=arr.splice(i,1)[0]; save(); moOnClose=null; drawPhotos(); removeFile(gone); return; }
   else if(a==='left'&&i>0){ t=arr[i-1]; arr[i-1]=arr[i]; arr[i]=t; }
   else if(a==='right'&&i<arr.length-1){ t=arr[i+1]; arr[i+1]=arr[i]; arr[i]=t; }
   else if(a==='first'){ arr.unshift(arr.splice(i,1)[0]); }
   save(); moOnClose=null; drawPhotos();
 });
-document.getElementById('fileMany').addEventListener('change',function(e){
-  var files=[].slice.call(e.target.files); e.target.value='';
-  if(!files.length||!pmPath) return;
-  var path=pmPath, done=0, fail=0;
-  function next(){
-    if(!files.length){ toast(done+'장 올렸습니다.'+(fail?' ('+fail+'장 실패)':''),3500); if(!mo.classList.contains('open')){ render(); if(galIdx>=0) fillGal(); } return; }
-    var f=files.shift();
-    toast('사진 올리는 중… '+(done+fail+1)+' / '+(done+fail+1+files.length),60000);
-    upload(f).then(function(url){ getDeep(C,path).push(url); done++; save(); if(pmPath===path&&mo.classList.contains('open')){ moOnClose=null; drawPhotos(); } next(); })
-      .catch(function(err){ fail++; console.error(err); if(!ONLINE){ upFail(err); return; } next(); });
-  }
-  next();
-});
+
+/* ---------------- 사진 용량 ---------------- */
+function openUsage(scan){
+  var used=usedBytes(), pct=Math.min(100,used/LIMIT_BYTES*100), cls=pct>=95?' full':(pct>=80?' warn':'');
+  var h=head('사진 용량')+'<div class="mo-body"><div class="usage">'+
+    '<div style="display:flex;justify-content:space-between;font-size:14px"><b>'+mb(used)+' 사용 중</b><span>한도 '+mb(LIMIT_BYTES)+' · 남은 공간 '+mb(Math.max(0,LIMIT_BYTES-used))+'</span></div>'+
+    '<div class="track"><div class="fill'+cls+'" style="width:'+pct.toFixed(1)+'%"></div></div>'+
+    '<small style="color:#6b726c">사진 '+(C.files||[]).length+'개 · 사진 한 장은 올릴 때 보통 0.3~0.6MB로 줄여집니다. 한도가 차면 더 올라가지 않습니다.</small></div>';
+  if(scan) h+='<div class="pm-empty" style="text-align:left">'+scan+'</div>';
+  h+='<div class="fld"><small>「점검·정리」를 누르면 서버에 실제로 있는 파일을 하나하나 확인해서, 홈페이지 어디에도 안 쓰이는 사진(예전 테스트 사진 등)을 찾아 지울 수 있습니다.</small></div></div>'+
+    '<div class="mo-foot"><button type="button" class="ed-btn" id="uScan">점검·정리</button><button type="button" class="ed-btn gold" id="uDone">닫기</button></div>';
+  openMo(h);
+  document.getElementById('uDone').onclick=closeMo;
+  document.getElementById('uScan').onclick=scanStorage;
+}
+function listAllDeep(ref){
+  return ref.listAll().then(function(r){
+    return Promise.all(r.prefixes.map(listAllDeep)).then(function(sub){ return sub.reduce(function(a,b){return a.concat(b);},r.items); });
+  });
+}
+function scanFiles(){
+  var refsByPath={};
+  allRefs().forEach(function(u){ if(isOurs(u)){ try{ refsByPath[fbStorage.refFromURL(u).fullPath]=u; }catch(e){} } });
+  return listAllDeep(fbStorage.ref('sites/'+SITE_ID)).then(function(items){
+    return Promise.all(items.map(function(it){ return it.getMetadata().then(function(m){ return {ref:it,size:+m.size||0}; }); }));
+  }).then(function(list){
+    var keep=[], orphans=[];
+    list.forEach(function(x){ if(refsByPath[x.ref.fullPath]) keep.push({u:refsByPath[x.ref.fullPath],s:x.size}); else orphans.push(x); });
+    var before=JSON.stringify(C.files); C.files=keep; if(JSON.stringify(keep)!==before) save();
+    renderUsage();
+    return orphans;
+  });
+}
+/* 관리자로 들어올 때 서버 실제 용량에 맞춰 표시를 한 번 맞춤 */
+function syncUsage(){
+  if(!fbStorage||!ONLINE) return;
+  scanFiles().then(function(orphans){
+    if(orphans.length){ var ob=orphans.reduce(function(a,x){return a+x.size;},0); toast('안 쓰는 사진 '+orphans.length+'개('+mb(ob)+')가 서버에 남아 있습니다. 「사진 용량 → 점검·정리」에서 지울 수 있어요.',6000); }
+  }).catch(function(err){ console.error('용량 확인 실패',err); });
+}
+function scanStorage(){
+  if(!fbStorage||!ONLINE){ toast("서버에 연결된 상태에서만 점검할 수 있습니다."); return; }
+  var btn=document.getElementById('uScan'); if(btn){ btn.disabled=true; btn.textContent='점검 중…'; }
+  scanFiles().then(function(orphans){
+    if(!orphans.length){ openUsage('점검 완료 · 안 쓰는 파일이 없습니다. 용량 표시를 실제 서버 기준으로 맞췄습니다.'); return; }
+    var ob=orphans.reduce(function(a,x){return a+x.size;},0);
+    if(!confirm('홈페이지에 안 쓰이는 파일 '+orphans.length+'개('+mb(ob)+')가 서버에 남아 있습니다.\n모두 지울까요?')){ openUsage('안 쓰는 파일 '+orphans.length+'개('+mb(ob)+')가 남아 있습니다. 지우지 않았습니다.'); return; }
+    return Promise.all(orphans.map(function(x){ return x.ref.delete().catch(function(err){ console.error(err); }); })).then(function(){
+      openUsage('정리 완료 · 안 쓰는 파일 '+orphans.length+'개('+mb(ob)+')를 서버에서 지웠습니다.');
+    });
+  }).catch(function(err){ console.error('점검 실패',err); toast("점검에 실패했습니다. 잠시 후 다시 시도해 주세요."); if(btn){ btn.disabled=false; btn.textContent='점검·정리'; } });
+}
 
 /* ---------------- 설정 ---------------- */
 function openSettings(){
@@ -636,12 +821,13 @@ function backup(){
   a.href=URL.createObjectURL(b); a.download='위드윤_홈페이지_백업_'+new Date().toISOString().slice(0,10)+'.json';
   document.body.appendChild(a); a.click(); a.remove();
 }
+document.getElementById('edUsage').onclick=function(){ openUsage(); };
 document.getElementById('edSettings').onclick=openSettings;
 document.getElementById('edBackup').onclick=backup;
 document.getElementById('edDone').onclick=function(){ EDIT=false; render(); toast("편집을 마쳤습니다."); };
 
 /* ---------------- 로그인 ---------------- */
-function enterEdit(msg){ sessionStorage.setItem(SS_AUTH,'1'); EDIT=true; render(); toast(msg||"편집 모드입니다. 글자와 사진을 눌러서 바로 고쳐보세요.",3500); }
+function enterEdit(msg){ sessionStorage.setItem(SS_AUTH,'1'); EDIT=true; render(); toast(msg||"편집 모드입니다. 글자와 사진을 눌러서 바로 고쳐보세요.",3500); setTimeout(syncUsage,1500); }
 function openLogin(){
   if(sessionStorage.getItem(SS_AUTH)==='1'&&(ONLINE||!fbAuth)){ enterEdit(); return; }
   openMo(head('관리자 로그인')+'<div class="mo-body"><p style="margin:0;font-size:14px">비밀번호를 넣으면 지금 보이는 화면에서 바로 사진과 글을 고칠 수 있습니다.</p>'+
@@ -670,12 +856,17 @@ document.addEventListener('click',function(e){
   var t=e.target;
   if(t.closest('#admBtn')){ openLogin(); return; }
   var ph=t.closest('[data-photos]'); if(ph&&EDIT){ e.preventDefault(); openPhotos(ph.getAttribute('data-photos'),ph.getAttribute('data-title')); return; }
-  var op=t.closest('[data-open]'); if(op){ openGal(+op.getAttribute('data-open')); return; }
+  var cl=t.closest('[data-clear]');
+  if(cl&&EDIT){ var cp=cl.getAttribute('data-clear'), old=getDeep(C,cp); if(!confirm('이 사진을 뺄까요?\n홈페이지와 서버에서 모두 지워집니다.')) return; setDeep(C,cp,''); save(); render(); removeFile(old); return; }
   var act=t.closest('[data-act]');
   if(act&&EDIT){
     var arrP=act.getAttribute('data-arr'), arr=getDeep(C,arrP), i=+act.getAttribute('data-i'), a=act.getAttribute('data-act'), tmp;
     if(a==='add'){ arr.push(clone(ADD[arrP])); }
-    else if(a==='del'){ if(!confirm('정말 지울까요?')) return; arr.splice(i,1); }
+    else if(a==='del'){
+      var urls=collectUrls(arr[i]);
+      if(!confirm(urls.length?'정말 지울까요?\n여기 들어 있는 사진 '+urls.length+'장도 서버에서 함께 지워집니다.':'정말 지울까요?')) return;
+      arr.splice(i,1); save(); render(); removeFiles(urls); return;
+    }
     else if(a==='up'&&i>0){ tmp=arr[i-1]; arr[i-1]=arr[i]; arr[i]=tmp; }
     else if(a==='down'&&i<arr.length-1){ tmp=arr[i+1]; arr[i+1]=arr[i]; arr[i]=tmp; }
     save(); render(); return;
@@ -685,7 +876,7 @@ document.addEventListener('click',function(e){
   var lk=t.closest('[data-link]');
   if(lk&&lk.getAttribute('href')==='#'){ e.preventDefault(); if(!EDIT) toast("준비 중입니다. 곧 연결됩니다."); return; }
   if(lk&&EDIT){ e.preventDefault(); return; }
-  var vn=t.closest('.venue'); if(vn&&!EDIT){ openGal(+vn.getAttribute('data-v')); }
+  var vn=t.closest('.venue'); if(vn){ openGal(+vn.getAttribute('data-v')); }
 });
 document.addEventListener('keydown',function(e){
   var t=e.target;
