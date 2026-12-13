@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+KR:wght@300;400;500&family=Poppins:wght@300;400;500&display=swap">
 <style>
-:root{--green:#3c4d45;--green2:#4b5d54;--line:#6f7f76;--ivory:#f6f5f2;--ivory2:#ededE4;--ink:#2c3a33;--sub:#55605a;--mute:#d5dad3}
+:root{--green:#3c4d45;--green2:#4b5d54;--line:#6f7f76;--ivory:#f6f5f2;--ivory2:#ededE4;--ink:#2c3a33;--sub:#55605a;--mute:#d5dad3;--gold:#c9b27c}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--green);color:var(--ivory);font-family:'Noto Serif KR','Cormorant Garamond',serif;font-weight:300;line-height:2;word-break:keep-all}
@@ -25,6 +25,8 @@ img{display:block;max-width:100%}
 .btn:hover{background:var(--ivory);color:var(--green)}
 .light{background:var(--ivory);color:var(--ink)}
 .light2{background:var(--ivory2);color:var(--ink)}
+#app{transition:opacity .6s ease}
+#app.wait{opacity:0}
 
 /* 헤더 */
 header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 40px;padding-top:28px;padding-bottom:28px;border-bottom:1px solid var(--line)}
@@ -72,8 +74,9 @@ section.blk{padding-top:clamp(88px,11vw,168px);padding-bottom:clamp(88px,11vw,16
 
 /* STORY */
 .story .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(48px,7vw,112px)}
-.story .pic{flex:1 1 300px;min-width:0;max-width:440px;aspect-ratio:3/4;background:var(--green2);border:1px solid var(--line);position:relative;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px}
-.story .pic::after{content:"";position:absolute;inset:14px;border:1px solid rgba(246,245,242,.3)}
+.story .pic{flex:1 1 300px;min-width:0;max-width:440px;aspect-ratio:3/4;background:var(--green2);border:1px solid var(--line);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px}
+.story .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.story .pic::after{content:"";position:absolute;inset:14px;border:1px solid rgba(246,245,242,.3);pointer-events:none;z-index:2}
 .story .body{flex:2 1 440px;min-width:0;display:flex;flex-direction:column;gap:26px}
 .story .head{display:flex;align-items:baseline;gap:20px}
 .story .eyebrow{color:var(--mute)}
@@ -82,6 +85,7 @@ section.blk{padding-top:clamp(88px,11vw,168px);padding-bottom:clamp(88px,11vw,16
 .sign{display:flex;flex-direction:column;gap:2px;padding-top:10px}
 .sign b{font-weight:400;font-size:18px;letter-spacing:.1em}
 .sign b span{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;letter-spacing:.02em;margin-left:10px}
+.sign b span.nm{font-family:inherit;font-style:normal;font-size:inherit;letter-spacing:inherit;margin-left:0}
 .sign small{font-family:'Poppins',Arial,sans-serif;font-size:11px;font-weight:500;letter-spacing:.3em;color:var(--mute)}
 
 /* SERVICE */
@@ -90,7 +94,7 @@ section.blk{padding-top:clamp(88px,11vw,168px);padding-bottom:clamp(88px,11vw,16
 .service .num{color:var(--green)}
 .service .eyebrow{color:var(--sub)}
 .svc{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px 40px;padding:40px 0;border-top:1px solid var(--green)}
-.svc:last-child{border-bottom:1px solid var(--green)}
+.svc:last-of-type{border-bottom:1px solid var(--green)}
 .svc .i{flex:0 0 60px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:26px;color:var(--green);line-height:1.4}
 .svc .t{flex:1 1 260px;display:flex;flex-direction:column;gap:6px}
 .svc .t .en{font-size:clamp(22px,2.2vw,30px);font-style:italic;font-weight:400;line-height:1.3;color:var(--green)}
@@ -104,9 +108,12 @@ section.blk{padding-top:clamp(88px,11vw,168px);padding-bottom:clamp(88px,11vw,16
 .portfolio .eyebrow{color:var(--mute)}
 .portfolio .top p{margin:0;font-size:16px;color:#e6e9e3}
 .venues{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(20px,2.4vw,32px)}
-.venue{display:flex;flex-direction:column;gap:20px;text-align:left;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer}
+.venue{display:flex;flex-direction:column;gap:20px;text-align:left;color:inherit;cursor:pointer}
+.editing .venue{cursor:default}
 .venue .img{width:100%;aspect-ratio:3/4;background:var(--green2);border:1px solid var(--line);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding:32px}
-.venue .img::after{content:"";position:absolute;inset:12px;border:1px solid rgba(246,245,242,.3);transition:inset .5s ease}
+.venue .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
+.venue:hover .img img{transform:scale(1.03)}
+.venue .img::after{content:"";position:absolute;inset:12px;border:1px solid rgba(246,245,242,.3);transition:inset .5s ease;pointer-events:none;z-index:2}
 .venue:hover .img::after,.venue:focus-visible .img::after{inset:20px}
 .venue .cap{display:flex;flex-direction:column;gap:4px;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .venue .cap .n{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;color:var(--mute);line-height:1.2}
@@ -120,6 +127,7 @@ section.blk{padding-top:clamp(88px,11vw,168px);padding-bottom:clamp(88px,11vw,16
 .gal.open{display:block}
 .gal .bar{position:sticky;top:0;z-index:2;background:var(--green);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:18px;padding-bottom:18px}
 .gal .bar .en{font-size:clamp(20px,2.2vw,28px);font-style:italic}
+.gal .bar-r{display:flex;gap:10px;align-items:center}
 .gal .close{min-width:44px;min-height:44px;border:1px solid var(--ivory);border-radius:999px;background:none;color:var(--ivory);font-family:'Poppins',Arial,sans-serif;font-size:12px;letter-spacing:.2em;padding:0 22px;cursor:pointer}
 .gal .close:hover{background:var(--ivory);color:var(--green)}
 .gal .inner{padding-top:clamp(48px,6vw,88px);padding-bottom:clamp(64px,8vw,120px)}
@@ -130,6 +138,19 @@ section.blk{padding-top:clamp(88px,11vw,168px);padding-bottom:clamp(88px,11vw,16
 .gal .grid div{aspect-ratio:4/5;background:var(--green2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}
 .gal .grid div.wide{grid-column:span 2;aspect-ratio:auto}
 @media (max-width:620px){.gal .grid div.wide{grid-column:auto;aspect-ratio:4/5}}
+.gal .mas{columns:3 280px;column-gap:16px}
+.gal .mas img{width:100%;height:auto;margin:0 0 16px;break-inside:avoid;border:1px solid var(--line);cursor:zoom-in}
+
+/* 사진 크게 보기 */
+.lb{position:fixed;inset:0;z-index:70;background:rgba(22,30,26,.96);display:none;align-items:center;justify-content:center}
+.lb.open{display:flex}
+.lb img{max-width:92vw;max-height:86vh;object-fit:contain}
+.lb button{position:absolute;min-width:48px;min-height:48px;border:1px solid rgba(246,245,242,.6);border-radius:999px;background:none;color:var(--ivory);font-family:'Poppins',Arial,sans-serif;font-size:14px;cursor:pointer}
+.lb button:hover{background:var(--ivory);color:var(--green)}
+.lb .x{top:20px;right:20px;padding:0 20px;letter-spacing:.2em;font-size:12px}
+.lb .pv{left:20px;top:50%;transform:translateY(-50%)}
+.lb .nx{right:20px;top:50%;transform:translateY(-50%)}
+.lb .cnt{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-family:'Poppins',Arial,sans-serif;font-size:12px;letter-spacing:.2em;color:var(--mute)}
 
 /* CONTACT */
 .contact .wrap{max-width:760px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:28px}
@@ -144,206 +165,563 @@ section.blk{padding-top:clamp(88px,11vw,168px);padding-bottom:clamp(88px,11vw,16
 .ch b{font-weight:400;font-size:18px;letter-spacing:.04em}
 .ch span{font-size:14px;opacity:.85;word-break:break-all}
 
-footer{padding-top:40px;padding-bottom:40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-family:'Poppins','Noto Serif KR',sans-serif;font-size:12px;color:#e6e9e3}
+footer{padding-top:40px;padding-bottom:40px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;font-family:'Poppins','Noto Serif KR',sans-serif;font-size:12px;color:#e6e9e3}
+footer .fr{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.adm{background:none;border:0;padding:0 4px;min-height:32px;color:inherit;opacity:.35;font:inherit;font-size:11px;letter-spacing:.2em;cursor:pointer}
+.adm:hover{opacity:.8}
 
 /* 스크롤 등장 */
 .js .rv{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s ease}
 .js .rv.on{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.slide{transition:none}.js .rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* ================= 관리자 편집 ================= */
+.ui{font-family:'Poppins','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-weight:400;letter-spacing:0;line-height:1.5}
+.ed-bar{position:fixed;top:0;left:0;right:0;z-index:60;display:none;align-items:center;gap:10px;flex-wrap:wrap;padding:10px clamp(16px,3vw,32px);background:#1f2a25;color:var(--ivory);box-shadow:0 4px 18px rgba(0,0,0,.25)}
+.editing .ed-bar{display:flex}
+body.editing{padding-top:60px}
+.ed-bar .tag{background:var(--gold);color:#1f2a25;font-size:12px;font-weight:500;padding:4px 12px;border-radius:999px}
+.ed-bar .msg{font-size:13px;color:#cfd6cf}
+.ed-bar .sp{flex:1}
+.ed-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:0 14px;border:1px solid rgba(0,0,0,.18);border-radius:999px;background:#fff;color:#2c3a33;font-family:'Poppins','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:12.5px;font-weight:500;letter-spacing:0;line-height:1;cursor:pointer;white-space:nowrap}
+.ed-btn:hover{background:#f1ede2}
+.ed-btn.dark{background:#2c3a33;color:#fff;border-color:#2c3a33}
+.ed-btn.dark:hover{background:#3c4d45}
+.ed-btn.gold{background:var(--gold);color:#1f2a25;border-color:var(--gold)}
+.ed-btn.red{color:#a33b2c}
+.ed-btn:disabled{opacity:.4;cursor:default}
+.ed-bar .ed-btn{border-color:rgba(255,255,255,.25);background:transparent;color:var(--ivory)}
+.ed-bar .ed-btn:hover{background:rgba(255,255,255,.1)}
+.ed-bar .ed-btn.gold{background:var(--gold);color:#1f2a25}
+.editing [contenteditable]{outline:1px dashed rgba(201,178,124,.55);outline-offset:4px;cursor:text;border-radius:2px;min-width:40px}
+.editing [contenteditable]:hover{outline-color:var(--gold)}
+.editing [contenteditable]:focus{outline:2px solid var(--gold);background:rgba(201,178,124,.08)}
+.editing [contenteditable]:empty::before{content:'(눌러서 입력)';opacity:.45}
+.ed-row{display:flex;flex-direction:column;gap:8px}
+.ed-ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ed-add{width:100%;min-height:52px;border:1px dashed currentColor;border-radius:8px;background:transparent;color:inherit;font-family:'Poppins','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:14px;cursor:pointer;opacity:.75}
+.ed-add:hover{opacity:1;background:rgba(201,178,124,.12)}
+.editing [data-img]{cursor:pointer}
+.editing [data-img]::before{content:'사진 바꾸기';position:absolute;top:22px;left:50%;transform:translateX(-50%);z-index:5;background:rgba(31,42,37,.85);color:#fff;font-family:'Poppins','Malgun Gothic',sans-serif;font-size:12px;letter-spacing:0;padding:6px 14px;border-radius:999px;white-space:nowrap;pointer-events:none}
+.editing [data-img]:hover{outline:2px solid var(--gold);outline-offset:-2px}
+.ed-float{position:absolute;top:26px;left:50%;transform:translateX(-50%);z-index:6}
+.ed-tools{display:flex;flex-wrap:wrap;gap:6px}
+.ed-note{font-family:'Poppins','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:12px;opacity:.7;line-height:1.5}
+
+/* 모달 */
+.mo{position:fixed;inset:0;z-index:90;background:rgba(20,28,24,.6);display:none;align-items:center;justify-content:center;padding:20px}
+.mo.open{display:flex}
+.mo-box{width:100%;max-width:760px;max-height:90vh;overflow:auto;background:var(--ivory);color:var(--ink);border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.mo-head{position:sticky;top:0;z-index:2;background:var(--ivory);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 24px;border-bottom:1px solid #ddd8cb}
+.mo-head h3{margin:0;font-size:18px;font-weight:500}
+.mo-x{min-width:40px;min-height:40px;border:0;background:none;font-size:24px;line-height:1;cursor:pointer;color:var(--ink)}
+.mo-body{padding:22px 24px;display:flex;flex-direction:column;gap:16px}
+.mo-foot{padding:16px 24px 22px;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld label{font-size:13px;font-weight:500}
+.fld input,.fld textarea{width:100%;padding:11px 12px;border:1px solid #cfc9b9;border-radius:8px;background:#fff;color:var(--ink);font-family:inherit;font-size:14px}
+.fld small{font-size:12px;color:#6b726c}
+.pm-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.pm-item{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid #ddd8cb;border-radius:8px;padding:6px}
+.pm-item .th{position:relative;aspect-ratio:1;overflow:hidden;border-radius:5px;background:#e7e3d8}
+.pm-item .th img{width:100%;height:100%;object-fit:cover}
+.pm-item .th b{position:absolute;top:6px;left:6px;background:rgba(31,42,37,.85);color:#fff;font-size:11px;font-weight:500;padding:2px 8px;border-radius:999px}
+.pm-item .bt{display:flex;gap:4px}
+.pm-item .bt .ed-btn{flex:1;padding:0 6px;min-height:30px;font-size:12px}
+.pm-empty{padding:40px 20px;text-align:center;border:1px dashed #cfc9b9;border-radius:10px;font-size:14px;color:#6b726c}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);z-index:100;background:#1f2a25;color:#fff;padding:12px 22px;border-radius:999px;font-size:13.5px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 <script>if('IntersectionObserver' in window)document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
-<header class="pad">
-<a href="#top" class="logo" aria-label="위드윤웨딩 처음으로"><b>WITH YUN</b><small>WEDDING</small></a>
-<nav aria-label="주 메뉴">
-<a href="#about">About</a>
-<a href="#story">Story</a>
-<a href="#service">Service</a>
-<a href="#portfolio">Portfolio</a>
-<a href="#contact">Contact</a>
-</nav>
-</header>
+<div class="ed-bar ui" id="edBar">
+<span class="tag">편집 모드</span>
+<span class="msg">글자는 바로 눌러서 고치고, 사진은 눌러서 바꾸세요. 고친 내용은 자동 저장됩니다.</span>
+<span class="sp"></span>
+<button type="button" class="ed-btn" id="edSettings">링크·연락처 설정</button>
+<button type="button" class="ed-btn" id="edBackup">백업 내려받기</button>
+<button type="button" class="ed-btn gold" id="edDone">편집 종료</button>
+</div>
 
-<main>
-<!-- MAIN -->
-<section id="top" class="hero pad">
-<div class="wrap">
-<div class="hero-txt">
-<span class="eyebrow">WEDDING DIRECTING &amp; FLORAL DESIGN</span>
-<h1><span class="l1">Uniquely Yours,</span><span class="l2">Timelessly Beautiful</span></h1>
-<div class="rule"></div>
-<p>두 사람다운 순간,<br>오래도록 아름답게.</p>
-<a href="#contact" class="btn">상담 문의하기</a>
-</div>
-<div class="frame" id="hero" aria-roledescription="슬라이드" aria-label="대표 웨딩 이미지">
-<!-- 사진이 준비되면 각 slide 안의 span을 <img src="images/main-1.jpg" alt="..."> 로 바꾸면 됩니다 -->
-<div class="slide on" style="background:#4b5d54"><span class="ph">대표 이미지 1<br>직사각형 프레임 · 세로형 4:5</span></div>
-<div class="slide" style="background:#56685e"><span class="ph">대표 이미지 2</span></div>
-<div class="slide" style="background:#465850"><span class="ph">대표 이미지 3</span></div>
-<div class="slide" style="background:#5c6d63"><span class="ph">대표 이미지 4</span></div>
-<div class="slide" style="background:#4f6158"><span class="ph">대표 이미지 5</span></div>
-<div class="dots" role="group" aria-label="이미지 선택"></div>
-</div>
-</div>
-</section>
-
-<!-- 01 ABOUT -->
-<section id="about" class="blk about light pad">
-<div class="wrap">
-<div class="head rv">
-<span class="num">01</span>
-<span class="eyebrow">ABOUT</span>
-</div>
-<div class="body rv">
-<h2>정해진 형식보다,<br>공간과 사람, 그리고 순간이 이루는<br>조화로운 아름다움을 추구합니다.</h2>
-<p>두 사람의 취향과 이야기를 깊이 이해하는 것에서 시작하여, 공간이 지닌 고유의 아름다움을 존중하고 계절의 색채와 자연스러운 플라워 디자인을 더해 두 사람만의 웨딩을 완성합니다.</p>
-<p>눈에 보이는 아름다움을 넘어, 소중한 사람들과 나누는 감정과 경험, 그날의 분위기와 오래도록 남을 여운까지 섬세하게 헤아립니다.</p>
-<p>결혼식의 모든 순간이 하나의 아름다운 이야기로 이어질 수 있도록, 위드윤웨딩만의 시선으로 기획하고 디자인합니다.</p>
-</div>
-</div>
-</section>
-
-<!-- 02 OUR STORY -->
-<section id="story" class="blk story pad">
-<div class="wrap">
-<div class="pic rv"><span class="ph">대표 사진 또는 작업 모습<br>직사각형 · 세로형</span></div>
-<div class="body rv">
-<div class="head">
-<span class="num">02</span>
-<span class="eyebrow">OUR STORY</span>
-</div>
-<h2>플라워에서 시작된 감각,<br>공간과 순간을 디자인하다.</h2>
-<p>플로리스트로서 꽃과 계절, 공간의 조화를 탐구하며 쌓아온 감각은 결혼식의 모든 순간을 아우르는 웨딩 디렉팅으로 이어졌습니다.</p>
-<blockquote>“아름다운 공간을 넘어, 아름다운 경험을 디자인합니다.”</blockquote>
-<p>공간을 바라보는 섬세한 시선과 오랜 현장 경험을 바탕으로 웨딩의 기획부터 플라워 디자인, 예식 당일의 흐름까지 하나의 조화로운 이야기로 완성합니다.</p>
-<p>유행을 따르기보다 고유의 아름다움을 발견하고, 작은 디테일에도 깊이 있는 고민과 정성을 담습니다.</p>
-<div class="sign">
-<b>윤영주<span>Yun Young Joo</span></b>
-<small>FOUNDER &amp; DIRECTOR</small>
-</div>
-</div>
-</div>
-</section>
-
-<!-- 03 SERVICE -->
-<section id="service" class="blk service light2 pad">
-<div class="wrap">
-<div class="head rv">
-<span class="num">03</span>
-<span class="eyebrow">SERVICE</span>
-</div>
-<div>
-<div class="svc rv">
-<span class="i">i.</span>
-<div class="t"><span class="en">Wedding Planning &amp; Directing</span><h3>웨딩 기획 및 디렉팅</h3></div>
-<p>두 사람의 취향과 이야기를 바탕으로 웨딩의 전체적인 컨셉과 방향성을 기획합니다. 웨딩 전문 업체 추천 및 섭외, 예약 도움, 협력 업체 간의 소통과 일정 조율부터 맞춤형 웨딩 제안서 제작, 타임라인 구성 및 관리, 식순 및 대본 기획, BGM 추천까지 결혼식의 모든 과정이 조화롭게 이어질 수 있도록 세심하게 준비합니다.</p>
-</div>
-<div class="svc rv">
-<span class="i">ii.</span>
-<div class="t"><span class="en">Floral Design</span><h3>플라워 디자인 및 공간 연출</h3></div>
-<p>공간이 지닌 고유의 아름다움과 계절의 색감, 두 사람의 취향을 반영한 맞춤형 플라워 디자인을 제안합니다. 세레머니 공간, 버진로드, 웰컴존, 포토존, 테이블 스타일링 등 공간의 전체적인 분위기부터 작은 디테일까지 하나의 조화로운 흐름으로 완성합니다.</p>
-</div>
-<div class="svc rv">
-<span class="i">iii.</span>
-<div class="t"><span class="en">Wedding Day Coordination</span><h3>예식 당일 총괄 디렉팅</h3></div>
-<p>웨딩 당일 신랑 신부님 및 양가 혼주님 안내, 하객 응대, 리허설, 세레머니 및 리셉션 진행까지 현장의 모든 과정을 총괄합니다. 두 사람과 소중한 분들이 결혼식의 모든 순간을 온전히 즐길 수 있도록 보이지 않는 부분까지 세심하게 살피고 조율합니다.</p>
-</div>
-</div>
-</div>
-</section>
-
-<!-- 04 PORTFOLIO -->
-<section id="portfolio" class="blk portfolio pad">
-<div class="wrap">
-<div class="top rv">
-<div class="head">
-<span class="num">04</span>
-<span class="eyebrow">PORTFOLIO</span>
-</div>
-<p>공간별로 담아낸 위드윤웨딩의 기록</p>
-</div>
-<div class="venues">
-<button type="button" class="venue rv" data-v="0">
-<span class="img"><span class="ph">은덕문화원 대표 이미지</span></span>
-<span class="cap"><span class="n">No. 01</span><span class="en">Eundeok Cultural Center</span><span class="ko">은덕문화원 웨딩<i>VIEW →</i></span></span>
-</button>
-<button type="button" class="venue rv" data-v="1">
-<span class="img"><span class="ph">스미스가좋아하는한옥 대표 이미지</span></span>
-<span class="cap"><span class="n">No. 02</span><span class="en">Smith Likes Hanok</span><span class="ko">스미스가좋아하는한옥 웨딩<i>VIEW →</i></span></span>
-</button>
-<button type="button" class="venue rv" data-v="2">
-<span class="img"><span class="ph">그 외 베뉴 대표 이미지</span></span>
-<span class="cap"><span class="n">No. 03</span><span class="en">Other Venues</span><span class="ko">그 외 다양한 공간에서의 웨딩<i>VIEW →</i></span></span>
-</button>
-</div>
-<div class="links rv">
-<a href="#portfolio" class="btn">인스타그램 바로가기</a>
-<a href="#portfolio" class="btn">블로그 바로가기</a>
-</div>
-</div>
-</section>
-
-<!-- 05 CONTACT -->
-<section id="contact" class="blk contact light pad">
-<div class="wrap">
-<span class="eyebrow rv">05 · CONTACT</span>
-<h2 class="rv">Tell us your story.</h2>
-<p class="rv">두 사람의 이야기를 들려주세요.<br>예식 일정과 장소, 원하시는 분위기를 알려주시면 상담을 도와드립니다.</p>
-<div class="ch rv">
-<!-- 카카오톡 채널 주소(pf.kakao.com/...)를 받으면 href에 넣으면 됩니다 -->
-<a href="#contact" id="kakao"><small>OFFICIAL CHANNEL</small><b>카카오톡 채널 상담</b><span>카카오톡채널 · 위드윤웨딩</span></a>
-<a href="mailto:withyunwedding.team@gmail.com"><small>E-MAIL</small><b>공식 이메일</b><span>withyunwedding.team@gmail.com</span></a>
-</div>
-</div>
-</section>
-</main>
-
-<footer class="pad">
-<span>위드윤웨딩 · 대표 윤영주 · [사업자등록번호]</span>
-<span>© 2026 WITH YUN WEDDING. All rights reserved.</span>
-</footer>
+<div id="app" class="wait"></div>
 
 <!-- 베뉴 상세 갤러리 -->
 <div class="gal" id="gal" role="dialog" aria-modal="true" aria-labelledby="galTitle">
-<div class="bar pad"><span class="en" id="galTitle"></span><button type="button" class="close" id="galClose">CLOSE ✕</button></div>
+<div class="bar pad"><span class="en" id="galTitle"></span><span class="bar-r"><span id="galEdit"></span><button type="button" class="close" id="galClose">CLOSE ✕</button></span></div>
 <div class="inner pad"><div class="wrap">
 <div class="intro"><span class="eyebrow" id="galNo"></span><span class="ko" id="galKo"></span></div>
-<div class="grid" id="galGrid"></div>
+<div id="galGrid"></div>
 </div></div>
 </div>
 
+<!-- 사진 크게 보기 -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+<img id="lbImg" alt="">
+<button type="button" class="x" id="lbX">CLOSE ✕</button>
+<button type="button" class="pv" id="lbPv" aria-label="이전 사진">←</button>
+<button type="button" class="nx" id="lbNx" aria-label="다음 사진">→</button>
+<div class="cnt" id="lbCnt"></div>
+</div>
+
+<div class="mo ui" id="mo" role="dialog" aria-modal="true"><div class="mo-box" id="moBox"></div></div>
+<div class="toast ui" id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="fileOne" accept="image/*" hidden>
+<input type="file" id="fileMany" accept="image/*" multiple hidden>
+
+<!-- Firebase (홈페이지 공용 프로젝트: dealer-site-platform) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+
 <script>
 (function(){
-/* 메인 이미지 페이드 전환 */
-var slides=[].slice.call(document.querySelectorAll('#hero .slide')),dots=document.querySelector('#hero .dots'),cur=0,timer;
-var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-slides.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',(i+1)+'번째 이미지');b.onclick=function(){go(i);start();};dots.appendChild(b);});
-function go(n){slides[cur].classList.remove('on');cur=(n+slides.length)%slides.length;slides[cur].classList.add('on');[].forEach.call(dots.children,function(d,i){d.setAttribute('aria-current',i===cur?'true':'false');});}
-function start(){clearInterval(timer);if(!reduce)timer=setInterval(function(){go(cur+1);},5000);}
-go(0);start();
+/* ---------------- 사이트 식별 & Firebase ---------------- */
+var SITE_ID = "withyun-wedding";
+var SITE_AUTH_EMAIL = "site-withyun-wedding@dealer-site-platform.local";
+var SITE_AUTH_PASSWORD = "EFriXIVYrppddgZBvtfn";
+var firebaseConfig = {
+  apiKey: "AIzaSyBno-MPsqhZZQD5zTdZkS1IUVOCcXVMm9o",
+  authDomain: "dealer-site-platform.firebaseapp.com",
+  projectId: "dealer-site-platform",
+  storageBucket: "dealer-site-platform.firebasestorage.app",
+  messagingSenderId: "430501808290",
+  appId: "1:430501808290:web:22edea74ad578f953caffb"
+};
+var fbAuth=null, fbStorage=null, docRef=null;
+try{
+  firebase.initializeApp(firebaseConfig);
+  fbAuth=firebase.auth(); fbStorage=firebase.storage();
+  docRef=firebase.firestore().collection('sites').doc(SITE_ID).collection('content').doc('main');
+}catch(e){ console.error('Firebase 초기화 실패', e); }
 
+var LS_KEY="withyun_content_v1", SS_AUTH="withyun_admin_ok", DEFAULT_PW="admin1234";
+
+/* ---------------- 기본 내용 ---------------- */
+var DEFAULT = {
+  hero:{eyebrow:"WEDDING DIRECTING & FLORAL DESIGN",title1:"Uniquely Yours,",title2:"Timelessly Beautiful",text:"두 사람다운 순간,\n오래도록 아름답게.",btn:"상담 문의하기",slides:[]},
+  about:{title:"정해진 형식보다,\n공간과 사람, 그리고 순간이 이루는\n조화로운 아름다움을 추구합니다.",paras:[
+    "두 사람의 취향과 이야기를 깊이 이해하는 것에서 시작하여, 공간이 지닌 고유의 아름다움을 존중하고 계절의 색채와 자연스러운 플라워 디자인을 더해 두 사람만의 웨딩을 완성합니다.",
+    "눈에 보이는 아름다움을 넘어, 소중한 사람들과 나누는 감정과 경험, 그날의 분위기와 오래도록 남을 여운까지 섬세하게 헤아립니다.",
+    "결혼식의 모든 순간이 하나의 아름다운 이야기로 이어질 수 있도록, 위드윤웨딩만의 시선으로 기획하고 디자인합니다."]},
+  story:{img:"",title:"플라워에서 시작된 감각,\n공간과 순간을 디자인하다.",
+    paras1:["플로리스트로서 꽃과 계절, 공간의 조화를 탐구하며 쌓아온 감각은 결혼식의 모든 순간을 아우르는 웨딩 디렉팅으로 이어졌습니다."],
+    quote:"“아름다운 공간을 넘어, 아름다운 경험을 디자인합니다.”",
+    paras2:["공간을 바라보는 섬세한 시선과 오랜 현장 경험을 바탕으로 웨딩의 기획부터 플라워 디자인, 예식 당일의 흐름까지 하나의 조화로운 이야기로 완성합니다.",
+      "유행을 따르기보다 고유의 아름다움을 발견하고, 작은 디테일에도 깊이 있는 고민과 정성을 담습니다."],
+    name:"윤영주",nameEn:"Yun Young Joo",role:"FOUNDER & DIRECTOR"},
+  service:{items:[
+    {en:"Wedding Planning & Directing",ko:"웨딩 기획 및 디렉팅",desc:"두 사람의 취향과 이야기를 바탕으로 웨딩의 전체적인 컨셉과 방향성을 기획합니다. 웨딩 전문 업체 추천 및 섭외, 예약 도움, 협력 업체 간의 소통과 일정 조율부터 맞춤형 웨딩 제안서 제작, 타임라인 구성 및 관리, 식순 및 대본 기획, BGM 추천까지 결혼식의 모든 과정이 조화롭게 이어질 수 있도록 세심하게 준비합니다."},
+    {en:"Floral Design",ko:"플라워 디자인 및 공간 연출",desc:"공간이 지닌 고유의 아름다움과 계절의 색감, 두 사람의 취향을 반영한 맞춤형 플라워 디자인을 제안합니다. 세레머니 공간, 버진로드, 웰컴존, 포토존, 테이블 스타일링 등 공간의 전체적인 분위기부터 작은 디테일까지 하나의 조화로운 흐름으로 완성합니다."},
+    {en:"Wedding Day Coordination",ko:"예식 당일 총괄 디렉팅",desc:"웨딩 당일 신랑 신부님 및 양가 혼주님 안내, 하객 응대, 리허설, 세레머니 및 리셉션 진행까지 현장의 모든 과정을 총괄합니다. 두 사람과 소중한 분들이 결혼식의 모든 순간을 온전히 즐길 수 있도록 보이지 않는 부분까지 세심하게 살피고 조율합니다."}]},
+  portfolio:{sub:"공간별로 담아낸 위드윤웨딩의 기록",venues:[
+    {en:"Eundeok Cultural Center",ko:"은덕문화원 웨딩",cover:"",imgs:[]},
+    {en:"Smith Likes Hanok",ko:"스미스가좋아하는한옥 웨딩",cover:"",imgs:[]},
+    {en:"Other Venues",ko:"그 외 다양한 공간에서의 웨딩",cover:"",imgs:[]}]},
+  links:{insta:"",instaLabel:"인스타그램 바로가기",blog:"",blogLabel:"블로그 바로가기"},
+  contact:{title:"Tell us your story.",text:"두 사람의 이야기를 들려주세요.\n예식 일정과 장소, 원하시는 분위기를 알려주시면 상담을 도와드립니다.",
+    kakao:"",kakaoTitle:"카카오톡 채널 상담",kakaoSub:"카카오톡채널 · 위드윤웨딩",emailTitle:"공식 이메일",email:"withyunwedding.team@gmail.com"},
+  footer:{left:"위드윤웨딩 · 대표 윤영주 · [사업자등록번호]",right:"© 2026 WITH YUN WEDDING. All rights reserved."},
+  pwHash:""
+};
+var ADD = {
+  "about.paras":"새 문단을 입력하세요.",
+  "story.paras1":"새 문단을 입력하세요.",
+  "story.paras2":"새 문단을 입력하세요.",
+  "service.items":{en:"New Service",ko:"새 서비스",desc:"서비스 설명을 입력하세요."},
+  "portfolio.venues":{en:"New Venue",ko:"새 공간 웨딩",cover:"",imgs:[]}
+};
+
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+function merge(data){
+  var c=clone(DEFAULT); if(!data) return c;
+  Object.keys(data).forEach(function(k){
+    var d=DEFAULT[k];
+    if(d && typeof d==='object' && !Array.isArray(d) && data[k] && typeof data[k]==='object') c[k]=Object.assign({},d,data[k]);
+    else c[k]=data[k];
+  });
+  return c;
+}
+var cached=null; try{ cached=JSON.parse(localStorage.getItem(LS_KEY)||'null'); }catch(e){}
+var C = merge(cached);
+var EDIT=false, ONLINE=false;
+
+/* ---------------- 도구 ---------------- */
+function esc(s){ return (s==null?'':String(s)).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+function nl2br(s){ return esc(s).replace(/\n/g,'<br>'); }
+function safeUrl(u){ u=(u==null?'':String(u)).trim(); return (!u||/^\s*javascript:/i.test(u))?'':u; }
+function getDeep(o,p){ var a=p.split('.'); for(var i=0;i<a.length;i++){ if(o==null) return undefined; o=o[a[i]]; } return o; }
+function setDeep(o,p,v){ var a=p.split('.'); for(var i=0;i<a.length-1;i++){ o=o[a[i]]; } o[a[a.length-1]]=v; }
+var toastT;
+function toast(m,ms){ var t=document.getElementById('toast'); t.textContent=m; t.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(function(){t.classList.remove('on');},ms||2600); }
+function saveLocal(){ try{ localStorage.setItem(LS_KEY,JSON.stringify(C)); }catch(e){} }
+function save(){
+  saveLocal();
+  if(!docRef||!ONLINE) return;
+  docRef.set(C).catch(function(err){ console.error('저장 실패',err); toast("서버 저장에 실패했습니다. 다시 로그인해 주세요. (이 기기에는 임시 저장됨)",4000); });
+}
+function sha(s){
+  if(window.crypto&&crypto.subtle&&window.TextEncoder){
+    return crypto.subtle.digest('SHA-256',new TextEncoder().encode('withyun:'+s)).then(function(b){ return Array.prototype.map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2);}).join(''); });
+  }
+  var h=0; s='withyun:'+s; for(var i=0;i<s.length;i++){ h=(h*31+s.charCodeAt(i))|0; } return Promise.resolve('x'+h);
+}
+
+/* 편집 가능한 글자 */
+function T(path,tag,cls,multi){
+  var v=getDeep(C,path);
+  return '<'+tag+(cls?' class="'+cls+'"':'')+(EDIT?' contenteditable="true" spellcheck="false" data-path="'+path+'"'+(multi?' data-multi="1"':''):'')+'>'+nl2br(v)+'</'+tag+'>';
+}
+function ctl(arr,i,len,del){
+  if(!EDIT) return '';
+  return '<span class="ed-ctl ui">'+
+    '<button type="button" class="ed-btn" data-act="up" data-arr="'+arr+'" data-i="'+i+'"'+(i===0?' disabled':'')+'>↑ 위로</button>'+
+    '<button type="button" class="ed-btn" data-act="down" data-arr="'+arr+'" data-i="'+i+'"'+(i===len-1?' disabled':'')+'>↓ 아래로</button>'+
+    '<button type="button" class="ed-btn red" data-act="del" data-arr="'+arr+'" data-i="'+i+'">'+(del||'삭제')+'</button></span>';
+}
+function addBtn(arr,label){ return EDIT?'<button type="button" class="ed-add" data-act="add" data-arr="'+arr+'">＋ '+label+'</button>':''; }
+function paras(arr){
+  var a=getDeep(C,arr)||[], h='';
+  a.forEach(function(_,i){ h+= EDIT ? '<div class="ed-row">'+T(arr+'.'+i,'p','',1)+ctl(arr,i,a.length,'문단 삭제')+'</div>' : T(arr+'.'+i,'p','',1); });
+  return h+addBtn(arr,'문단 추가');
+}
+function pad2(n){ return n<10?'0'+n:''+n; }
+function coverOf(v){ return v.cover || (v.imgs&&v.imgs[0]) || ''; }
+
+/* ---------------- 화면 그리기 ---------------- */
+var timer, cur=0, io;
+function render(){
+  clearInterval(timer);
+  var h='', i;
+  var slides=C.hero.slides||[];
+  var venues=C.portfolio.venues||[];
+  var svcs=C.service.items||[];
+  var roman=['i.','ii.','iii.','iv.','v.','vi.','vii.','viii.','ix.','x.'];
+
+  h+='<header class="pad"><a href="#top" class="logo" aria-label="위드윤웨딩 처음으로"><b>WITH YUN</b><small>WEDDING</small></a>'+
+     '<nav aria-label="주 메뉴"><a href="#about">About</a><a href="#story">Story</a><a href="#service">Service</a><a href="#portfolio">Portfolio</a><a href="#contact">Contact</a></nav></header><main>';
+
+  /* MAIN */
+  h+='<section id="top" class="hero pad"><div class="wrap"><div class="hero-txt">'+
+     T('hero.eyebrow','span','eyebrow')+
+     '<h1>'+T('hero.title1','span','l1')+T('hero.title2','span','l2')+'</h1><div class="rule"></div>'+
+     T('hero.text','p','',1)+
+     '<a href="#contact" class="btn">'+T('hero.btn','span','')+'</a></div>'+
+     '<div class="frame" id="hero" aria-roledescription="슬라이드" aria-label="대표 웨딩 이미지">';
+  if(slides.length){ slides.forEach(function(s,k){ h+='<div class="slide'+(k===0?' on':'')+'"><img src="'+esc(s)+'" alt="위드윤웨딩 대표 이미지 '+(k+1)+'"'+(k>0?' loading="lazy"':'')+'></div>'; }); }
+  else h+='<div class="slide on" style="background:#4b5d54"><span class="ph">대표 이미지<br>직사각형 프레임 · 세로형 4:5</span></div>';
+  h+='<div class="dots" role="group" aria-label="이미지 선택"></div>';
+  if(EDIT) h+='<button type="button" class="ed-btn dark ed-float" data-photos="hero.slides" data-title="메인 사진 (넘어가는 사진)">메인 사진 관리 · '+slides.length+'장</button>';
+  h+='</div></div></section>';
+
+  /* ABOUT */
+  h+='<section id="about" class="blk about light pad"><div class="wrap"><div class="head rv"><span class="num">01</span><span class="eyebrow">ABOUT</span></div>'+
+     '<div class="body rv">'+T('about.title','h2','',1)+paras('about.paras')+'</div></div></section>';
+
+  /* STORY */
+  h+='<section id="story" class="blk story pad"><div class="wrap">'+
+     '<div class="pic rv"'+(EDIT?' data-img="story.img"':'')+'>'+(C.story.img?'<img src="'+esc(C.story.img)+'" alt="'+esc(C.story.name)+' 대표" loading="lazy">':'<span class="ph">대표 사진 또는 작업 모습<br>직사각형 · 세로형</span>')+'</div>'+
+     '<div class="body rv"><div class="head"><span class="num">02</span><span class="eyebrow">OUR STORY</span></div>'+
+     T('story.title','h2','',1)+paras('story.paras1')+T('story.quote','blockquote','',1)+paras('story.paras2')+
+     '<div class="sign"><b>'+T('story.name','span','nm')+T('story.nameEn','span','')+'</b>'+T('story.role','small','')+'</div></div></div></section>';
+
+  /* SERVICE */
+  h+='<section id="service" class="blk service light2 pad"><div class="wrap"><div class="head rv"><span class="num">03</span><span class="eyebrow">SERVICE</span></div><div>';
+  svcs.forEach(function(s,k){
+    h+='<div class="svc rv"><span class="i">'+(roman[k]||(k+1)+'.')+'</span><div class="t">'+T('service.items.'+k+'.en','span','en')+T('service.items.'+k+'.ko','h3','')+'</div>'+
+       T('service.items.'+k+'.desc','p','',1)+(EDIT?'<div style="flex-basis:100%">'+ctl('service.items',k,svcs.length,'서비스 삭제')+'</div>':'')+'</div>';
+  });
+  h+=addBtn('service.items','서비스 추가')+'</div></div></section>';
+
+  /* PORTFOLIO */
+  h+='<section id="portfolio" class="blk portfolio pad"><div class="wrap"><div class="top rv"><div class="head"><span class="num">04</span><span class="eyebrow">PORTFOLIO</span></div>'+
+     T('portfolio.sub','p','')+'</div><div class="venues">';
+  venues.forEach(function(v,k){
+    var cv=coverOf(v), base='portfolio.venues.'+k;
+    h+='<div class="venue rv" data-v="'+k+'"'+(EDIT?'':' role="button" tabindex="0" aria-label="'+esc(v.ko)+' 사진 보기"')+'>'+
+       '<span class="img"'+(EDIT?' data-img="'+base+'.cover"':'')+'>'+(cv?'<img src="'+esc(cv)+'" alt="'+esc(v.ko)+'" loading="lazy">':'<span class="ph">'+esc(v.ko)+' 대표 이미지</span>')+'</span>'+
+       '<span class="cap"><span class="n">No. '+pad2(k+1)+'</span>'+T(base+'.en','span','en')+'<span class="ko">'+T(base+'.ko','span','')+'<i>VIEW →</i></span></span>';
+    if(EDIT){
+      h+='<span class="ed-tools ui"><button type="button" class="ed-btn dark" data-photos="'+base+'.imgs" data-title="'+esc(v.ko)+' 사진">사진 관리 · '+(v.imgs||[]).length+'장</button>'+
+         '<button type="button" class="ed-btn" data-open="'+k+'">미리보기</button></span>'+
+         ctl('portfolio.venues',k,venues.length,'공간 삭제')+
+         '<span class="ed-note">대표 사진을 따로 안 넣으면 사진 관리의 첫 번째 사진이 대표로 보입니다.</span>';
+    }
+    h+='</div>';
+  });
+  h+='</div>'+addBtn('portfolio.venues','공간(포트폴리오) 추가')+
+     '<div class="links rv">'+
+     '<a href="'+esc(safeUrl(C.links.insta)||'#')+'" class="btn" data-link="insta"'+(safeUrl(C.links.insta)?' target="_blank" rel="noopener"':'')+'>'+T('links.instaLabel','span','')+'</a>'+
+     '<a href="'+esc(safeUrl(C.links.blog)||'#')+'" class="btn" data-link="blog"'+(safeUrl(C.links.blog)?' target="_blank" rel="noopener"':'')+'>'+T('links.blogLabel','span','')+'</a>'+
+     '</div>'+(EDIT?'<span class="ed-note">인스타그램·블로그 주소는 위쪽 「링크·연락처 설정」에서 넣습니다.</span>':'')+'</div></section>';
+
+  /* CONTACT */
+  var kk=safeUrl(C.contact.kakao), em=(C.contact.email||'').trim();
+  h+='<section id="contact" class="blk contact light pad"><div class="wrap"><span class="eyebrow rv">05 · CONTACT</span>'+
+     T('contact.title','h2','rv')+T('contact.text','p','rv',1)+
+     '<div class="ch rv">'+
+     '<a href="'+esc(kk||'#')+'" data-link="kakao"'+(kk?' target="_blank" rel="noopener"':'')+'><small>OFFICIAL CHANNEL</small>'+T('contact.kakaoTitle','b','')+T('contact.kakaoSub','span','')+'</a>'+
+     '<a href="'+(em?'mailto:'+esc(em):'#')+'" data-link="email"><small>E-MAIL</small>'+T('contact.emailTitle','b','')+'<span>'+esc(em)+'</span></a>'+
+     '</div>'+(EDIT?'<span class="ed-note">카카오톡 채널 주소와 이메일 주소는 「링크·연락처 설정」에서 바꿉니다.</span>':'')+'</div></section></main>';
+
+  h+='<footer class="pad">'+T('footer.left','span','')+'<span class="fr">'+T('footer.right','span','')+(EDIT?'':'<button type="button" class="adm" id="admBtn">ADMIN</button>')+'</span></footer>';
+
+  document.getElementById('app').innerHTML=h;
+  document.body.classList.toggle('editing',EDIT);
+  initSlider(); initReveal();
+}
+
+/* 메인 사진 페이드 전환 */
+function initSlider(){
+  var slides=[].slice.call(document.querySelectorAll('#hero .slide')), dots=document.querySelector('#hero .dots');
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  cur=0; if(slides.length<2) return;
+  slides.forEach(function(s,i){ var b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label',(i+1)+'번째 이미지'); b.onclick=function(){go(i);start();}; dots.appendChild(b); });
+  function go(n){ slides[cur].classList.remove('on'); cur=(n+slides.length)%slides.length; slides[cur].classList.add('on'); [].forEach.call(dots.children,function(d,i){d.setAttribute('aria-current',i===cur?'true':'false');}); }
+  function start(){ clearInterval(timer); if(!reduce&&!EDIT) timer=setInterval(function(){go(cur+1);},5000); }
+  go(0); start();
+}
 /* 스크롤 등장 */
-if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});},{threshold:0.12});document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});}
+function initReveal(){
+  var els=document.querySelectorAll('.rv');
+  if(io) io.disconnect();
+  if(EDIT||!('IntersectionObserver' in window)){ [].forEach.call(els,function(el){el.classList.add('on');}); return; }
+  io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target);} }); },{threshold:0.12});
+  [].forEach.call(els,function(el){ io.observe(el); });
+}
 
-/* 베뉴 상세 갤러리 — 사진이 준비되면 imgs 배열에 파일 경로를 넣으면 됩니다 */
-var venues=[
-{no:'No. 01',en:'Eundeok Cultural Center',ko:'은덕문화원 웨딩',imgs:[]},
-{no:'No. 02',en:'Smith Likes Hanok',ko:'스미스가좋아하는한옥 웨딩',imgs:[]},
-{no:'No. 03',en:'Other Venues',ko:'그 외 다양한 공간에서의 웨딩',imgs:[]}
-];
-var gal=document.getElementById('gal'),grid=document.getElementById('galGrid'),last;
-function open(i){var v=venues[i];last=document.activeElement;
-document.getElementById('galTitle').textContent=v.en;document.getElementById('galNo').textContent=v.no;document.getElementById('galKo').textContent=v.ko;
-grid.innerHTML='';
-if(v.imgs.length){v.imgs.forEach(function(src){var d=document.createElement('div');d.style.padding='0';var im=document.createElement('img');im.src=src;im.alt=v.ko;im.loading='lazy';im.style.cssText='width:100%;height:100%;object-fit:cover';d.appendChild(im);grid.appendChild(d);});}
-else{for(var k=1;k<=8;k++){var d=document.createElement('div');if(k===3||k===8)d.className='wide';d.innerHTML='<span class="ph">'+v.ko+'<br>세부 이미지 '+k+'</span>';grid.appendChild(d);}}
-gal.classList.add('open');gal.scrollTop=0;document.body.style.overflow='hidden';document.getElementById('galClose').focus();}
-function close(){gal.classList.remove('open');document.body.style.overflow='';if(last)last.focus();}
-document.querySelectorAll('.venue').forEach(function(b){b.onclick=function(){open(+b.dataset.v);};});
-document.getElementById('galClose').onclick=close;
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&gal.classList.contains('open'))close();});
+/* ---------------- 베뉴 갤러리 ---------------- */
+var gal=document.getElementById('gal'), galGrid=document.getElementById('galGrid'), galIdx=-1, lastFocus;
+function fillGal(){
+  var v=C.portfolio.venues[galIdx]; if(!v){ closeGal(); return; }
+  document.getElementById('galTitle').textContent=v.en;
+  document.getElementById('galNo').textContent='No. '+pad2(galIdx+1);
+  document.getElementById('galKo').textContent=v.ko;
+  document.getElementById('galEdit').innerHTML=EDIT?'<button type="button" class="ed-btn gold ui" data-photos="portfolio.venues.'+galIdx+'.imgs" data-title="'+esc(v.ko)+' 사진">사진 관리 · '+(v.imgs||[]).length+'장</button>':'';
+  var imgs=v.imgs||[], h='';
+  if(imgs.length){ h='<div class="mas">'; imgs.forEach(function(s,k){ h+='<img src="'+esc(s)+'" alt="'+esc(v.ko)+' '+(k+1)+'" loading="lazy" data-lb="'+k+'">'; }); h+='</div>'; }
+  else { h='<div class="grid">'; for(var k=1;k<=8;k++) h+='<div'+(k===3||k===8?' class="wide"':'')+'><span class="ph">'+esc(v.ko)+'<br>사진 준비 중</span></div>'; h+='</div>'; }
+  galGrid.innerHTML=h;
+}
+function openGal(i){ lastFocus=document.activeElement; galIdx=i; fillGal(); gal.classList.add('open'); gal.scrollTop=0; document.body.style.overflow='hidden'; document.getElementById('galClose').focus(); }
+function closeGal(){ gal.classList.remove('open'); galIdx=-1; document.body.style.overflow=''; if(lastFocus&&document.body.contains(lastFocus)) lastFocus.focus(); }
+document.getElementById('galClose').onclick=closeGal;
+
+/* 사진 크게 보기 */
+var lb=document.getElementById('lb'), lbI=0;
+function lbShow(){ var imgs=C.portfolio.venues[galIdx].imgs; lbI=(lbI+imgs.length)%imgs.length; var im=document.getElementById('lbImg'); im.src=imgs[lbI]; im.alt=C.portfolio.venues[galIdx].ko+' '+(lbI+1); document.getElementById('lbCnt').textContent=(lbI+1)+' / '+imgs.length; }
+function lbOpen(i){ lbI=i; lbShow(); lb.classList.add('open'); document.getElementById('lbX').focus(); }
+function lbClose(){ lb.classList.remove('open'); }
+document.getElementById('lbX').onclick=lbClose;
+document.getElementById('lbPv').onclick=function(){ lbI--; lbShow(); };
+document.getElementById('lbNx').onclick=function(){ lbI++; lbShow(); };
+lb.addEventListener('click',function(e){ if(e.target===lb) lbClose(); });
+galGrid.addEventListener('click',function(e){ var im=e.target.closest('[data-lb]'); if(im) lbOpen(+im.getAttribute('data-lb')); });
+
+/* ---------------- 모달 ---------------- */
+var mo=document.getElementById('mo'), moBox=document.getElementById('moBox'), moOnClose=null;
+function openMo(html,onClose){ moBox.innerHTML=html; mo.classList.add('open'); moOnClose=onClose||null; var x=moBox.querySelector('.mo-x'); if(x) x.onclick=closeMo; }
+function closeMo(){ mo.classList.remove('open'); moBox.innerHTML=''; var f=moOnClose; moOnClose=null; if(f) f(); }
+mo.addEventListener('click',function(e){ if(e.target===mo) closeMo(); });
+function head(t){ return '<div class="mo-head"><h3>'+esc(t)+'</h3><button type="button" class="mo-x" aria-label="닫기">×</button></div>'; }
+
+/* ---------------- 사진 올리기 ---------------- */
+function compress(file){
+  return new Promise(function(res){
+    if(!/^image\//.test(file.type)||/gif|svg/.test(file.type)){ res(file); return; }
+    var url=URL.createObjectURL(file), im=new Image();
+    im.onload=function(){
+      var w=im.naturalWidth, hh=im.naturalHeight, s=Math.min(1,2400/Math.max(w,hh));
+      if(s===1&&file.size<1500000&&file.type==='image/jpeg'){ URL.revokeObjectURL(url); res(file); return; }
+      var c=document.createElement('canvas'); c.width=Math.round(w*s); c.height=Math.round(hh*s);
+      c.getContext('2d').drawImage(im,0,0,c.width,c.height); URL.revokeObjectURL(url);
+      c.toBlob(function(b){ res(b||file); },'image/jpeg',0.86);
+    };
+    im.onerror=function(){ URL.revokeObjectURL(url); res(file); };
+    im.src=url;
+  });
+}
+function upload(file){
+  if(!fbStorage||!ONLINE) return Promise.reject(new Error('offline'));
+  return compress(file).then(function(b){
+    var ref=fbStorage.ref('sites/'+SITE_ID+'/images/'+Date.now()+'_'+Math.random().toString(36).slice(2,8)+'.jpg');
+    return ref.put(b,{contentType:b.type||'image/jpeg',cacheControl:'public,max-age=31536000'});
+  }).then(function(snap){ return snap.ref.getDownloadURL(); });
+}
+function upFail(err){ console.error('사진 업로드 실패',err); toast(ONLINE?"사진 업로드에 실패했습니다. 다시 로그인해서 시도해 주세요.":"서버에 연결되지 않아 사진을 올릴 수 없습니다.",4000); }
+
+var onePath=null;
+document.getElementById('fileOne').addEventListener('change',function(e){
+  var f=e.target.files[0], p=onePath; e.target.value=''; onePath=null;
+  if(!f||!p) return;
+  toast("사진 올리는 중…",60000);
+  upload(f).then(function(url){ setDeep(C,p,url); save(); render(); toast("사진이 바뀌었습니다."); }).catch(upFail);
+});
+
+/* 사진 관리 창 (메인 슬라이드 · 공간별 사진) */
+var pmPath=null, pmTitle='';
+function openPhotos(path,title){ pmPath=path; pmTitle=title; drawPhotos(); }
+function drawPhotos(){
+  var arr=getDeep(C,pmPath)||[], h=head(pmTitle)+'<div class="mo-body">'+
+    '<div class="pm-top"><span>지금 <b>'+arr.length+'장</b> · 화면에는 이 순서대로 나옵니다.</span>'+
+    '<button type="button" class="ed-btn dark" id="pmAdd">＋ 사진 추가 (여러 장 한 번에)</button></div>';
+  if(arr.length){
+    h+='<div class="pm-grid">';
+    arr.forEach(function(s,i){
+      h+='<div class="pm-item"><div class="th"><img src="'+esc(s)+'" alt=""><b>'+(i+1)+'</b></div><div class="bt">'+
+         '<button type="button" class="ed-btn" data-pm="left" data-i="'+i+'"'+(i===0?' disabled':'')+' aria-label="앞으로">←</button>'+
+         '<button type="button" class="ed-btn" data-pm="right" data-i="'+i+'"'+(i===arr.length-1?' disabled':'')+' aria-label="뒤로">→</button>'+
+         '<button type="button" class="ed-btn red" data-pm="del" data-i="'+i+'">삭제</button></div>'+
+         (i>0?'<button type="button" class="ed-btn" data-pm="first" data-i="'+i+'">맨 앞으로</button>':'')+'</div>';
+    });
+    h+='</div>';
+  } else h+='<div class="pm-empty">아직 사진이 없습니다. 「사진 추가」를 눌러 올려주세요.<br>큰 사진은 올릴 때 자동으로 알맞은 크기로 줄여집니다.</div>';
+  h+='</div><div class="mo-foot"><button type="button" class="ed-btn gold" id="pmDone">완료</button></div>';
+  var keepScroll=moBox.scrollTop;
+  openMo(h,function(){ render(); if(galIdx>=0) fillGal(); });
+  moBox.scrollTop=keepScroll;
+  document.getElementById('pmDone').onclick=closeMo;
+  document.getElementById('pmAdd').onclick=function(){ document.getElementById('fileMany').click(); };
+}
+moBox.addEventListener('click',function(e){
+  var b=e.target.closest('[data-pm]'); if(!b||!pmPath) return;
+  var arr=getDeep(C,pmPath), i=+b.getAttribute('data-i'), a=b.getAttribute('data-pm'), t;
+  if(a==='del'){ if(!confirm((i+1)+'번째 사진을 지울까요?')) return; arr.splice(i,1); }
+  else if(a==='left'&&i>0){ t=arr[i-1]; arr[i-1]=arr[i]; arr[i]=t; }
+  else if(a==='right'&&i<arr.length-1){ t=arr[i+1]; arr[i+1]=arr[i]; arr[i]=t; }
+  else if(a==='first'){ arr.unshift(arr.splice(i,1)[0]); }
+  save(); moOnClose=null; drawPhotos();
+});
+document.getElementById('fileMany').addEventListener('change',function(e){
+  var files=[].slice.call(e.target.files); e.target.value='';
+  if(!files.length||!pmPath) return;
+  var path=pmPath, done=0, fail=0;
+  function next(){
+    if(!files.length){ toast(done+'장 올렸습니다.'+(fail?' ('+fail+'장 실패)':''),3500); if(!mo.classList.contains('open')){ render(); if(galIdx>=0) fillGal(); } return; }
+    var f=files.shift();
+    toast('사진 올리는 중… '+(done+fail+1)+' / '+(done+fail+1+files.length),60000);
+    upload(f).then(function(url){ getDeep(C,path).push(url); done++; save(); if(pmPath===path&&mo.classList.contains('open')){ moOnClose=null; drawPhotos(); } next(); })
+      .catch(function(err){ fail++; console.error(err); if(!ONLINE){ upFail(err); return; } next(); });
+  }
+  next();
+});
+
+/* ---------------- 설정 ---------------- */
+function openSettings(){
+  var h=head('링크 · 연락처 설정')+'<div class="mo-body">'+
+    '<div class="fld"><label>인스타그램 주소</label><input id="sInsta" value="'+esc(C.links.insta)+'" placeholder="https://www.instagram.com/계정이름"></div>'+
+    '<div class="fld"><label>블로그 주소</label><input id="sBlog" value="'+esc(C.links.blog)+'" placeholder="https://blog.naver.com/아이디"></div>'+
+    '<div class="fld"><label>카카오톡 채널 주소</label><input id="sKakao" value="'+esc(C.contact.kakao)+'" placeholder="https://pf.kakao.com/_xxxxx"><small>비워두면 버튼을 눌렀을 때 「준비 중」 안내가 나옵니다.</small></div>'+
+    '<div class="fld"><label>공식 이메일</label><input id="sEmail" value="'+esc(C.contact.email)+'" placeholder="example@gmail.com"></div>'+
+    '<div class="fld"><label>관리자 비밀번호 변경</label><input type="password" id="sPw" placeholder="바꿀 때만 입력 (4자 이상)" autocomplete="new-password"><small>바꾸면 모든 기기에서 새 비밀번호로 들어와야 합니다.</small></div>'+
+    '</div><div class="mo-foot"><button type="button" class="ed-btn" id="sCancel">취소</button><button type="button" class="ed-btn dark" id="sSave">저장</button></div>';
+  openMo(h);
+  document.getElementById('sCancel').onclick=closeMo;
+  document.getElementById('sSave').onclick=function(){
+    C.links.insta=document.getElementById('sInsta').value.trim();
+    C.links.blog=document.getElementById('sBlog').value.trim();
+    C.contact.kakao=document.getElementById('sKakao').value.trim();
+    C.contact.email=document.getElementById('sEmail').value.trim();
+    var pw=document.getElementById('sPw').value;
+    var p = pw ? (pw.length<4 ? Promise.reject('short') : sha(pw).then(function(x){ C.pwHash=x; })) : Promise.resolve();
+    p.then(function(){ save(); closeMo(); render(); toast(pw?"저장했습니다. 비밀번호도 바뀌었습니다.":"저장했습니다."); })
+     .catch(function(){ toast("비밀번호는 4자 이상으로 해주세요."); });
+  };
+}
+function backup(){
+  var b=new Blob([JSON.stringify(C,null,2)],{type:'application/json'}), a=document.createElement('a');
+  a.href=URL.createObjectURL(b); a.download='위드윤_홈페이지_백업_'+new Date().toISOString().slice(0,10)+'.json';
+  document.body.appendChild(a); a.click(); a.remove();
+}
+document.getElementById('edSettings').onclick=openSettings;
+document.getElementById('edBackup').onclick=backup;
+document.getElementById('edDone').onclick=function(){ EDIT=false; render(); toast("편집을 마쳤습니다."); };
+
+/* ---------------- 로그인 ---------------- */
+function enterEdit(msg){ sessionStorage.setItem(SS_AUTH,'1'); EDIT=true; render(); toast(msg||"편집 모드입니다. 글자와 사진을 눌러서 바로 고쳐보세요.",3500); }
+function openLogin(){
+  if(sessionStorage.getItem(SS_AUTH)==='1'&&(ONLINE||!fbAuth)){ enterEdit(); return; }
+  openMo(head('관리자 로그인')+'<div class="mo-body"><p style="margin:0;font-size:14px">비밀번호를 넣으면 지금 보이는 화면에서 바로 사진과 글을 고칠 수 있습니다.</p>'+
+    '<div class="fld"><input type="password" id="lgPw" placeholder="비밀번호" autocomplete="current-password"></div></div>'+
+    '<div class="mo-foot"><button type="button" class="ed-btn dark" id="lgGo" style="width:100%;min-height:44px">들어가기</button></div>');
+  var inp=document.getElementById('lgPw'), go=document.getElementById('lgGo');
+  function tryIn(){
+    var v=inp.value;
+    (C.pwHash ? sha(v).then(function(x){ return x===C.pwHash; }) : Promise.resolve(v===DEFAULT_PW)).then(function(ok){
+      if(!ok){ toast("비밀번호가 맞지 않습니다."); inp.select(); return; }
+      if(!fbAuth){ closeMo(); enterEdit("서버에 연결하지 못해 이 기기에만 저장됩니다."); return; }
+      go.disabled=true;
+      fbAuth.signInWithEmailAndPassword(SITE_AUTH_EMAIL,SITE_AUTH_PASSWORD).then(function(){ ONLINE=true; closeMo(); enterEdit(); })
+        .catch(function(err){ console.error('Firebase 로그인 실패',err); closeMo(); enterEdit("서버 계정이 아직 연결되지 않아 이 기기에만 임시 저장됩니다. (사진 올리기는 안 됩니다)"); })
+        .finally(function(){ go.disabled=false; });
+    });
+  }
+  go.onclick=tryIn;
+  inp.addEventListener('keydown',function(e){ if(e.key==='Enter') tryIn(); });
+  inp.focus();
+}
+if(fbAuth) fbAuth.onAuthStateChanged(function(u){ ONLINE=!!(u&&u.email===SITE_AUTH_EMAIL); });
+
+/* ---------------- 클릭 처리 ---------------- */
+document.addEventListener('click',function(e){
+  var t=e.target;
+  if(t.closest('#admBtn')){ openLogin(); return; }
+  var ph=t.closest('[data-photos]'); if(ph&&EDIT){ e.preventDefault(); openPhotos(ph.getAttribute('data-photos'),ph.getAttribute('data-title')); return; }
+  var op=t.closest('[data-open]'); if(op){ openGal(+op.getAttribute('data-open')); return; }
+  var act=t.closest('[data-act]');
+  if(act&&EDIT){
+    var arrP=act.getAttribute('data-arr'), arr=getDeep(C,arrP), i=+act.getAttribute('data-i'), a=act.getAttribute('data-act'), tmp;
+    if(a==='add'){ arr.push(clone(ADD[arrP])); }
+    else if(a==='del'){ if(!confirm('정말 지울까요?')) return; arr.splice(i,1); }
+    else if(a==='up'&&i>0){ tmp=arr[i-1]; arr[i-1]=arr[i]; arr[i]=tmp; }
+    else if(a==='down'&&i<arr.length-1){ tmp=arr[i+1]; arr[i+1]=arr[i]; arr[i]=tmp; }
+    save(); render(); return;
+  }
+  if(EDIT&&t.closest('[contenteditable]')){ if(t.closest('a')) e.preventDefault(); return; }
+  var im=t.closest('[data-img]'); if(im&&EDIT){ onePath=im.getAttribute('data-img'); document.getElementById('fileOne').click(); return; }
+  var lk=t.closest('[data-link]');
+  if(lk&&lk.getAttribute('href')==='#'){ e.preventDefault(); if(!EDIT) toast("준비 중입니다. 곧 연결됩니다."); return; }
+  if(lk&&EDIT){ e.preventDefault(); return; }
+  var vn=t.closest('.venue'); if(vn&&!EDIT){ openGal(+vn.getAttribute('data-v')); }
+});
+document.addEventListener('keydown',function(e){
+  var t=e.target;
+  if(t.isContentEditable&&e.key==='Enter'&&!t.hasAttribute('data-multi')){ e.preventDefault(); t.blur(); return; }
+  if(!EDIT&&(e.key==='Enter'||e.key===' ')&&t.classList&&t.classList.contains('venue')){ e.preventDefault(); openGal(+t.getAttribute('data-v')); return; }
+  if(e.key==='Escape'){
+    if(mo.classList.contains('open')) closeMo();
+    else if(lb.classList.contains('open')) lbClose();
+    else if(gal.classList.contains('open')) closeGal();
+  }
+  if(lb.classList.contains('open')){ if(e.key==='ArrowLeft'){ lbI--; lbShow(); } if(e.key==='ArrowRight'){ lbI++; lbShow(); } }
+});
+document.addEventListener('paste',function(e){
+  if(!e.target.isContentEditable) return;
+  e.preventDefault();
+  var s=(e.clipboardData||window.clipboardData).getData('text');
+  document.execCommand('insertText',false,s);
+});
+document.addEventListener('focusout',function(e){
+  var t=e.target; if(!EDIT||!t.isContentEditable||!t.getAttribute('data-path')) return;
+  var v=t.innerText.replace(/ /g,' ').replace(/\n{3,}/g,'\n\n').replace(/^\s+|\s+$/g,'');
+  if(!t.hasAttribute('data-multi')) v=v.replace(/\s*\n\s*/g,' ');
+  var p=t.getAttribute('data-path');
+  if(v!==getDeep(C,p)){ setDeep(C,p,v); save(); toast("저장됨",1200); }
+});
+
+/* ---------------- 시작 ---------------- */
+var app=document.getElementById('app'), shown=false;
+function show(){ if(shown) return; shown=true; render(); app.classList.remove('wait'); if(location.hash==='#admin'){ history.replaceState(null,'',location.pathname); openLogin(); } }
+if(cached) show();
+if(docRef){
+  docRef.get().then(function(snap){
+    if(snap.exists){ C=merge(snap.data()); saveLocal(); if(shown&&!EDIT) render(); }
+  }).catch(function(err){ console.error('불러오기 실패',err); }).finally(show);
+  setTimeout(show,2500);
+} else show();
 })();
 </script>
 </body>
