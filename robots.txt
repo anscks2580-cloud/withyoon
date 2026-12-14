@@ -4,5 +4,6 @@ Disallow: /a.html
 Disallow: /b.html
 Disallow: /c.html
 Disallow: /v1.html
+Disallow: /admin/
 
 Sitemap: https://withyunwedding.com/sitemap.xml

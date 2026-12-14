@@ -205,8 +205,12 @@ section.blk{padding-top:clamp(88px,11vw,168px);padding-bottom:clamp(88px,11vw,16
 
 footer{padding-top:40px;padding-bottom:40px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;font-family:'Poppins','Noto Serif KR',sans-serif;font-size:12px;color:#e6e9e3}
 footer .fr{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.adm{background:none;border:0;padding:0 4px;min-height:32px;color:inherit;opacity:.35;font:inherit;font-size:11px;letter-spacing:.2em;cursor:pointer}
-.adm:hover{opacity:.8}
+footer .biz{display:flex;flex-direction:column;gap:2px;line-height:1.8}
+footer .biz .ln span+span:before{content:"|";margin:0 10px;opacity:.4}
+footer .biz a{text-decoration:underline;text-underline-offset:3px}
+footer .fr{flex-direction:column;align-items:flex-end;gap:2px}
+footer .mk{opacity:.6;font-size:11px;letter-spacing:.06em}
+@media(max-width:720px){footer .fr{align-items:flex-start}}
 
 /* 스크롤 등장 */
 .js .rv{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s ease}
@@ -377,7 +381,7 @@ var DEFAULT = {
   links:{insta:"",instaLabel:"인스타그램 바로가기",blog:"",blogLabel:"블로그 바로가기"},
   contact:{title:"Tell us your story.",text:"두 사람의 이야기를 들려주세요.\n예식 일정과 장소, 원하시는 분위기를 알려주시면 상담을 도와드립니다.",
     kakao:"",kakaoTitle:"카카오톡 채널 상담",kakaoSub:"카카오톡채널 · 위드윤웨딩",emailTitle:"공식 이메일",email:"withyunwedding.team@gmail.com"},
-  footer:{left:"위드윤웨딩 · 대표 윤영주 · [사업자등록번호]",right:"© 2026 WITH YUN WEDDING. All rights reserved."},
+  footer:{left:"",right:"© 2026 WITH YUN WEDDING. All rights reserved.",company:"위드윤웨딩",ceo:"윤영주",bizno:"",salesno:"",addr:"",tel:"",maker:"papertov"},
   files:[],
   pwHash:""
 };
@@ -547,7 +551,13 @@ function render(){
      '<a href="'+(em?'mailto:'+esc(em):'#')+'" data-link="email"><small>E-MAIL</small>'+T('contact.emailTitle','b','')+'<span>'+esc(em)+'</span></a>'+
      '</div>'+(EDIT?'<span class="ed-note">카카오톡 채널 주소와 이메일 주소는 「링크·연락처 설정」에서 바꿉니다.</span>':'')+'</div></section></main>';
 
-  h+='<footer class="pad">'+T('footer.left','span','')+'<span class="fr">'+T('footer.right','span','')+(EDIT?'':'<button type="button" class="adm" id="admBtn">ADMIN</button>')+'</span></footer>';
+  var F=C.footer||{}, B=[];
+  function it(lb,v){ return v?'<span>'+esc(lb?lb+' '+v:v)+'</span>':''; }
+  var l1=it('',F.company)+it('대표',F.ceo)+it('사업자등록번호',F.bizno)+(F.salesno?'<span>통신판매업신고 '+esc(F.salesno)+(F.bizno?' <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no='+esc(F.bizno.replace(/[^0-9]/g,''))+'" target="_blank" rel="noopener">사업자정보확인</a>':'')+'</span>':'');
+  var l2=it('주소',F.addr)+it('전화',F.tel)+it('이메일',C.contact.email);
+  h+='<footer class="pad"><div class="biz">'+(l1?'<div class="ln">'+l1+'</div>':'')+(l2?'<div class="ln">'+l2+'</div>':'')+
+     (EDIT?'<button type="button" class="ed-btn" id="edBiz" style="align-self:flex-start;margin-top:8px">사업자 정보 고치기</button>':'')+'</div>'+
+     '<span class="fr">'+T('footer.right','span','')+(F.maker?'<span class="mk">웹사이트 제작·관리 '+esc(F.maker)+'</span>':'')+'</span></footer>';
 
   document.getElementById('app').innerHTML=h;
   document.body.classList.toggle('editing',EDIT);
@@ -845,6 +855,22 @@ function openSettings(){
      .catch(function(){ toast("비밀번호는 4자 이상으로 해주세요."); });
   };
 }
+function openBiz(){
+  var F=C.footer;
+  function f(id,lb,v,ph,sm){ return '<div class="fld"><label>'+lb+'</label><input id="'+id+'" value="'+esc(v)+'" placeholder="'+ph+'">'+(sm?'<small>'+sm+'</small>':'')+'</div>'; }
+  openMo(head('사업자 정보 (화면 맨 아래)')+'<div class="mo-body">'+
+    f('bCo','상호',F.company,'위드윤웨딩')+f('bCeo','대표자',F.ceo,'윤영주')+
+    f('bNo','사업자등록번호',F.bizno,'000-00-00000')+
+    f('bSales','통신판매업 신고번호',F.salesno,'제0000-서울강남-0000호','신고하지 않았으면 비워두세요. 비우면 화면에 안 나옵니다.')+
+    f('bAddr','사업장 주소',F.addr,'서울시 …')+f('bTel','전화번호',F.tel,'010-0000-0000')+
+    '<small>이메일은 「링크 · 연락처 설정」의 공식 이메일이 함께 표시됩니다. 비워둔 칸은 화면에 나오지 않습니다.</small>'+
+    '</div><div class="mo-foot"><button type="button" class="ed-btn" id="bCancel">취소</button><button type="button" class="ed-btn dark" id="bSave">저장</button></div>');
+  document.getElementById('bCancel').onclick=closeMo;
+  document.getElementById('bSave').onclick=function(){
+    [['bCo','company'],['bCeo','ceo'],['bNo','bizno'],['bSales','salesno'],['bAddr','addr'],['bTel','tel']].forEach(function(x){ F[x[1]]=document.getElementById(x[0]).value.trim(); });
+    save(); closeMo(); render(); toast("저장했습니다.");
+  };
+}
 function backup(){
   var b=new Blob([JSON.stringify(C,null,2)],{type:'application/json'}), a=document.createElement('a');
   a.href=URL.createObjectURL(b); a.download='위드윤_홈페이지_백업_'+new Date().toISOString().slice(0,10)+'.json';
@@ -883,7 +909,7 @@ if(fbAuth) fbAuth.onAuthStateChanged(function(u){ ONLINE=!!(u&&u.email===SITE_AU
 /* ---------------- 클릭 처리 ---------------- */
 document.addEventListener('click',function(e){
   var t=e.target;
-  if(t.closest('#admBtn')){ openLogin(); return; }
+  if(t.closest('#edBiz')&&EDIT){ openBiz(); return; }
   var ph=t.closest('[data-photos]'); if(ph&&EDIT){ e.preventDefault(); openPhotos(ph.getAttribute('data-photos'),ph.getAttribute('data-title')); return; }
   var cl=t.closest('[data-clear]');
   if(cl&&EDIT){ var cp=cl.getAttribute('data-clear'), old=getDeep(C,cp); if(!confirm('이 사진을 뺄까요?\n홈페이지와 서버에서 모두 지워집니다.')) return; setDeep(C,cp,''); save(); render(); removeFile(old); return; }
@@ -934,7 +960,7 @@ document.addEventListener('focusout',function(e){
 
 /* ---------------- 시작 ---------------- */
 var app=document.getElementById('app'), shown=false;
-function show(){ if(shown) return; shown=true; render(); app.classList.remove('wait'); if(location.hash==='#admin'){ history.replaceState(null,'',location.pathname); openLogin(); } }
+function show(){ if(shown) return; shown=true; render(); app.classList.remove('wait'); var goAdm=false; try{ goAdm=sessionStorage.getItem('withyun_go_admin')==='1'; sessionStorage.removeItem('withyun_go_admin'); }catch(e){} if(goAdm) openLogin(); }
 if(cached) show();
 if(docRef){
   docRef.get().then(function(snap){
