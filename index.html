@@ -862,12 +862,14 @@ function openBiz(){
     f('bCo','상호',F.company,'위드윤웨딩')+f('bCeo','대표자',F.ceo,'윤영주')+
     f('bNo','사업자등록번호',F.bizno,'000-00-00000')+
     f('bSales','통신판매업 신고번호',F.salesno,'제0000-서울강남-0000호','신고하지 않았으면 비워두세요. 비우면 화면에 안 나옵니다.')+
-    f('bAddr','사업장 주소',F.addr,'서울시 …')+f('bTel','전화번호',F.tel,'010-0000-0000')+
-    '<small>이메일은 「링크 · 연락처 설정」의 공식 이메일이 함께 표시됩니다. 비워둔 칸은 화면에 나오지 않습니다.</small>'+
+    f('bAddr','사업장 주소',F.addr,'사업자등록증에 적힌 주소')+f('bTel','대표 전화번호',F.tel,'010-0000-0000')+
+    f('bMail','이메일',C.contact.email,'example@gmail.com','문의하기의 공식 이메일과 같은 칸입니다.')+
+    '<small>비워둔 칸은 화면에 나오지 않습니다.</small>'+
     '</div><div class="mo-foot"><button type="button" class="ed-btn" id="bCancel">취소</button><button type="button" class="ed-btn dark" id="bSave">저장</button></div>');
   document.getElementById('bCancel').onclick=closeMo;
   document.getElementById('bSave').onclick=function(){
     [['bCo','company'],['bCeo','ceo'],['bNo','bizno'],['bSales','salesno'],['bAddr','addr'],['bTel','tel']].forEach(function(x){ F[x[1]]=document.getElementById(x[0]).value.trim(); });
+    C.contact.email=document.getElementById('bMail').value.trim();
     save(); closeMo(); render(); toast("저장했습니다.");
   };
 }
